@@ -1,0 +1,5660 @@
+{
+ "categories": [
+  {
+   "id": "gemuese",
+   "name": "Gemüse & Salat",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "kraeuter",
+   "name": "Frische Kräuter",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "obst",
+   "name": "Obst",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "eier_milch",
+   "name": "Eier & Milchprodukte",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "kaese",
+   "name": "Käse",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "fleisch",
+   "name": "Fleisch & Wurst",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "fisch",
+   "name": "Fisch & Meeresfrüchte",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "reste",
+   "name": "Gekochte Reste",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "feinkost",
+   "name": "Tofu, Pesto & Feinkost",
+   "loc": "kuehlschrank"
+  },
+  {
+   "id": "brot",
+   "name": "Brot & Backwaren",
+   "loc": "vorrat"
+  },
+  {
+   "id": "getreide",
+   "name": "Nudeln, Reis & Getreide",
+   "loc": "vorrat"
+  },
+  {
+   "id": "huelsen",
+   "name": "Hülsenfrüchte",
+   "loc": "vorrat"
+  },
+  {
+   "id": "konserven",
+   "name": "Dosen & Gläser",
+   "loc": "vorrat"
+  },
+  {
+   "id": "saucen",
+   "name": "Saucen & Würzpasten",
+   "loc": "vorrat"
+  },
+  {
+   "id": "backen",
+   "name": "Mehl, Zucker & Backen",
+   "loc": "vorrat"
+  },
+  {
+   "id": "nuesse",
+   "name": "Nüsse, Saaten & Trockenobst",
+   "loc": "vorrat"
+  },
+  {
+   "id": "oel",
+   "name": "Öl, Essig & Fett",
+   "loc": "vorrat"
+  },
+  {
+   "id": "tk",
+   "name": "Tiefkühl",
+   "loc": "tiefkuehler"
+  },
+  {
+   "id": "gewuerze",
+   "name": "Gewürze",
+   "loc": "gewuerze"
+  }
+ ],
+ "ingredients": [
+  {
+   "id": "kochbanane",
+   "name": "Kochbanane",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Plantain"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "spezial"
+  },
+  {
+   "id": "zwiebel",
+   "name": "Zwiebel",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": true,
+   "aliases": [
+    "Gemüsezwiebel"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rote_zwiebel",
+   "name": "Rote Zwiebel",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "fruehlingszwiebel",
+   "name": "Frühlingszwiebel",
+   "cat": "gemuese",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [
+    "Lauchzwiebel"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "knoblauch",
+   "name": "Knoblauch",
+   "cat": "gemuese",
+   "unit": "Zehe",
+   "basic": true,
+   "aliases": [
+    "Knofi"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "schalotte",
+   "name": "Schalotte",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "lauch",
+   "name": "Lauch",
+   "cat": "gemuese",
+   "unit": "Stange",
+   "basic": false,
+   "aliases": [
+    "Porree"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "paprika",
+   "name": "Paprika",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Paprikaschote"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "aubergine",
+   "name": "Aubergine",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tomate",
+   "name": "Tomate",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Tomaten"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kirschtomaten",
+   "name": "Kirschtomaten",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Cocktailtomaten",
+    "Cherrytomaten"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "gurke",
+   "name": "Gurke",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Salatgurke"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "moehre",
+   "name": "Möhre",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Karotte",
+    "Möhren",
+    "Karotten"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kartoffel",
+   "name": "Kartoffeln",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Erdäpfel"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "suesskartoffel",
+   "name": "Süßkartoffel",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "brokkoli",
+   "name": "Brokkoli",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Broccoli"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "blumenkohl",
+   "name": "Blumenkohl",
+   "cat": "gemuese",
+   "unit": "Kopf",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "champignons",
+   "name": "Champignons",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Pilze",
+    "Egerlinge"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pilze_gemischt",
+   "name": "Pilze (Austern, Shiitake…)",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kräuterseitlinge",
+    "Austernpilze"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "spinat",
+   "name": "Spinat (frisch)",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Babyspinat",
+    "Blattspinat"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rucola",
+   "name": "Rucola",
+   "cat": "gemuese",
+   "unit": "Handvoll",
+   "basic": false,
+   "aliases": [
+    "Rauke"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "salat",
+   "name": "Blattsalat",
+   "cat": "gemuese",
+   "unit": "Kopf",
+   "basic": false,
+   "aliases": [
+    "Kopfsalat",
+    "Eisbergsalat",
+    "Römersalat"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "feldsalat",
+   "name": "Feldsalat",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "weisskohl",
+   "name": "Weißkohl",
+   "cat": "gemuese",
+   "unit": "Kopf",
+   "basic": false,
+   "aliases": [
+    "Kraut"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rotkohl",
+   "name": "Rotkohl",
+   "cat": "gemuese",
+   "unit": "Kopf",
+   "basic": false,
+   "aliases": [
+    "Blaukraut"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "spitzkohl",
+   "name": "Spitzkohl",
+   "cat": "gemuese",
+   "unit": "Kopf",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "wirsing",
+   "name": "Wirsing",
+   "cat": "gemuese",
+   "unit": "Kopf",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "chinakohl",
+   "name": "Chinakohl",
+   "cat": "gemuese",
+   "unit": "Kopf",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "mangold",
+   "name": "Mangold",
+   "cat": "gemuese",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pak_choi",
+   "name": "Pak Choi",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "rosenkohl",
+   "name": "Rosenkohl",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "gruenkohl",
+   "name": "Grünkohl",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kuerbis",
+   "name": "Kürbis (Hokkaido)",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Hokkaido",
+    "Butternut"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sellerie",
+   "name": "Knollensellerie",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Sellerie"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "sellerie"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "staudensellerie",
+   "name": "Staudensellerie",
+   "cat": "gemuese",
+   "unit": "Stange",
+   "basic": false,
+   "aliases": [
+    "Stangensellerie"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "sellerie"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "fenchel",
+   "name": "Fenchel",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rote_bete",
+   "name": "Rote Bete (vorgegart)",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Rote Beete",
+    "Randen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mais_kolben",
+   "name": "Maiskolben",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "gruene_bohnen",
+   "name": "Grüne Bohnen",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Brechbohnen",
+    "Prinzessbohnen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "zuckerschoten",
+   "name": "Zuckerschoten",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "spargel",
+   "name": "Spargel",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "radieschen",
+   "name": "Radieschen",
+   "cat": "gemuese",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pastinake",
+   "name": "Pastinake",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kohlrabi",
+   "name": "Kohlrabi",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "chili",
+   "name": "Chili (frisch)",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Peperoni scharf",
+    "Chilischote"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "hot": true,
+   "availability": "supermarkt"
+  },
+  {
+   "id": "ingwer",
+   "name": "Ingwer",
+   "cat": "gemuese",
+   "unit": "cm",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "zitronengras",
+   "name": "Zitronengras",
+   "cat": "gemuese",
+   "unit": "Stange",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "rhabarber",
+   "name": "Rhabarber",
+   "cat": "gemuese",
+   "unit": "Stange",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sprossen",
+   "name": "Sprossen",
+   "cat": "gemuese",
+   "unit": "Handvoll",
+   "basic": false,
+   "aliases": [
+    "Mungbohnensprossen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "petersilie",
+   "name": "Petersilie",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "schnittlauch",
+   "name": "Schnittlauch",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "basilikum",
+   "name": "Basilikum",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "koriander",
+   "name": "Koriander (frisch)",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [
+    "Koriandergrün"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "minze",
+   "name": "Minze",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "thymian_frisch",
+   "name": "Thymian (frisch)",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rosmarin_frisch",
+   "name": "Rosmarin (frisch)",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "salbei",
+   "name": "Salbei (frisch)",
+   "cat": "kraeuter",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pfirsich",
+   "name": "Pfirsich / Aprikose / Nektarine",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Aprikose",
+    "Nektarine"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "zitrone",
+   "name": "Zitrone",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Zitronensaft"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "limette",
+   "name": "Limette",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "apfel",
+   "name": "Apfel",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Äpfel"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "banane",
+   "name": "Banane",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "birne",
+   "name": "Birne",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Apfelsine"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "beeren",
+   "name": "Beeren",
+   "cat": "obst",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Erdbeeren",
+    "Himbeeren",
+    "Heidelbeeren"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "ananas",
+   "name": "Ananas",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "trauben",
+   "name": "Weintrauben",
+   "cat": "obst",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pflaumen",
+   "name": "Pflaumen / Zwetschgen",
+   "cat": "obst",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Zwetschgen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "johannisbeeren",
+   "name": "Johannis-/Stachelbeeren",
+   "cat": "obst",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Stachelbeeren"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "ei",
+   "name": "Eier",
+   "cat": "eier_milch",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Ei"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "ei"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "milch",
+   "name": "Milch",
+   "cat": "eier_milch",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [
+    "Vollmilch"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pflanzendrink",
+   "name": "Haferdrink / Pflanzenmilch",
+   "cat": "eier_milch",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [
+    "Hafermilch",
+    "Sojamilch",
+    "Mandelmilch"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "soja"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "cat": "eier_milch",
+   "unit": "g",
+   "basic": true,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "margarine",
+   "name": "Margarine (vegan)",
+   "cat": "eier_milch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sahne",
+   "name": "Sahne",
+   "cat": "eier_milch",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [
+    "Schlagsahne"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kochsahne_pflanzlich",
+   "name": "Pflanzliche Kochsahne",
+   "cat": "eier_milch",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [
+    "Hafersahne",
+    "Sojasahne"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "soja"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "schmand",
+   "name": "Schmand",
+   "cat": "eier_milch",
+   "unit": "Becher",
+   "basic": false,
+   "aliases": [
+    "Saure Sahne"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "creme_fraiche",
+   "name": "Crème fraîche",
+   "cat": "eier_milch",
+   "unit": "Becher",
+   "basic": false,
+   "aliases": [
+    "Creme fraiche"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "joghurt",
+   "name": "Joghurt",
+   "cat": "eier_milch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Naturjoghurt",
+    "griechischer Joghurt"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pflanzenjoghurt",
+   "name": "Pflanzenjoghurt",
+   "cat": "eier_milch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Sojajoghurt"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "soja"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "quark",
+   "name": "Quark",
+   "cat": "eier_milch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Magerquark",
+    "Speisequark"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "skyr",
+   "name": "Skyr",
+   "cat": "eier_milch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "buttermilch",
+   "name": "Buttermilch",
+   "cat": "eier_milch",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mascarpone",
+   "name": "Mascarpone",
+   "cat": "eier_milch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "eiweiss_rest",
+   "name": "Eiweiß (übrig)",
+   "cat": "eier_milch",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Eiklar"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "ei"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "eigelb_rest",
+   "name": "Eigelb (übrig)",
+   "cat": "eier_milch",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "ei"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "gouda",
+   "name": "Gouda",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Schnittkäse",
+    "Edamer"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "emmentaler",
+   "name": "Emmentaler / Bergkäse",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Bergkäse",
+    "Reibekäse"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mozzarella",
+   "name": "Mozzarella",
+   "cat": "kaese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "parmesan",
+   "name": "Parmesan",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Grana Padano",
+    "Pecorino",
+    "Hartkäse"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "feta",
+   "name": "Feta",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Hirtenkäse",
+    "Schafskäse"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "halloumi",
+   "name": "Halloumi",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Grillkäse"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "frischkaese",
+   "name": "Frischkäse",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "ricotta",
+   "name": "Ricotta",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Hüttenkäse"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "camembert",
+   "name": "Camembert / Brie",
+   "cat": "kaese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Brie"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "ziegenkaese",
+   "name": "Ziegenkäse",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Ziegenfrischkäse"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "blauschimmel",
+   "name": "Blauschimmelkäse",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Gorgonzola",
+    "Roquefort"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "reibekaese_vegan",
+   "name": "Veganer Reibekäse",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "lamm",
+   "name": "Lammfleisch",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Lammschulter",
+    "Lammhack",
+    "Lammkeule"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "schweinefleisch",
+   "name": "Schweinenacken / -schulter",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Schweinebauch",
+    "Kotelett",
+    "Schweineschulter"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "haehnchenbrust",
+   "name": "Hähnchenbrust",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Hühnerbrust",
+    "Putenbrust"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "haehnchenschenkel",
+   "name": "Hähnchenschenkel",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Hühnerkeulen"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "hackfleisch",
+   "name": "Hackfleisch",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Gehacktes",
+    "Rinderhack",
+    "gemischtes Hack"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rinderhack",
+   "name": "Rinderhack",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "schweinefilet",
+   "name": "Schweinefilet / Schnitzel",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Schnitzel",
+    "Schweinesteak"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rindersteak",
+   "name": "Rindersteak",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Rumpsteak",
+    "Hüftsteak"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rindergulasch",
+   "name": "Rindergulasch / Schmorfleisch",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Gulaschfleisch",
+    "Rinderschulter"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "speck",
+   "name": "Speck",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Bacon",
+    "Frühstücksspeck",
+    "Pancetta"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "schinkenwuerfel",
+   "name": "Schinkenwürfel",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Speckwürfel"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kochschinken",
+   "name": "Kochschinken",
+   "cat": "fleisch",
+   "unit": "Scheibe",
+   "basic": false,
+   "aliases": [
+    "Schinken"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "salami",
+   "name": "Salami",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Chorizo",
+    "Peperoni-Salami"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "wuerstchen",
+   "name": "Würstchen",
+   "cat": "fleisch",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Wiener",
+    "Bockwurst",
+    "Bratwurst"
+   ],
+   "diet": "meat",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "lyoner",
+   "name": "Fleischwurst / Lyoner",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Fleischwurst"
+   ],
+   "diet": "meat",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "haehnchen_rest",
+   "name": "Hähnchen gegart (Rest)",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Brathähnchen",
+    "Grillhähnchen"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "braten_rest",
+   "name": "Bratenrest",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Schweinebraten",
+    "Rinderbraten",
+    "Pulled Pork"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tintenfisch",
+   "name": "Tintenfisch / Calamari",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Calamari",
+    "Sepia",
+    "Pulpo"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "weichtiere"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "muscheln",
+   "name": "Miesmuscheln / Venusmuscheln",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Miesmuscheln",
+    "Vongole"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "weichtiere"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "hering",
+   "name": "Hering / Matjes",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Matjes",
+    "Bismarckhering"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "makrele",
+   "name": "Makrele (geräuchert)",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Räucherfisch",
+    "Stremellachs"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "lachs",
+   "name": "Lachsfilet",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Lachs"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "weisser_fisch",
+   "name": "Weißfischfilet",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kabeljau",
+    "Seelachs",
+    "Alaska-Seelachs"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "garnelen",
+   "name": "Garnelen",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Shrimps",
+    "Crevetten"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "krebstiere"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "raeucherlachs",
+   "name": "Räucherlachs",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "fischstaebchen",
+   "name": "Fischstäbchen (TK)",
+   "cat": "fisch",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "fish",
+   "allergens": [
+    "gluten",
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "thunfisch",
+   "name": "Thunfisch (Dose)",
+   "cat": "fisch",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "reis_gekocht",
+   "name": "Reis, gekocht (Rest)",
+   "cat": "reste",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Reisrest"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "nudeln_gekocht",
+   "name": "Nudeln, gekocht (Rest)",
+   "cat": "reste",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Nudelrest"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "kartoffeln_gekocht",
+   "name": "Kartoffeln, gekocht (Rest)",
+   "cat": "reste",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Pellkartoffeln",
+    "Salzkartoffeln"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "kartoffelpueree_rest",
+   "name": "Kartoffelpüree (Rest)",
+   "cat": "reste",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Püree"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "gluten",
+    "laktose"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "gemuese_gegart",
+   "name": "Gemüse, gegart (Rest)",
+   "cat": "reste",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Ofengemüse-Rest",
+    "Brokkolirest"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "couscous_gekocht",
+   "name": "Couscous / Bulgur, gekocht (Rest)",
+   "cat": "reste",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "linsen_gekocht",
+   "name": "Linsen, gekocht (Rest)",
+   "cat": "reste",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "sauce_rest",
+   "name": "Bratensoße / Soßenrest",
+   "cat": "reste",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "chili_rest",
+   "name": "Chili / Bolognese (Rest)",
+   "cat": "reste",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Bolognese-Rest"
+   ],
+   "diet": "meat",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "pfannkuchen_rest",
+   "name": "Pfannkuchen / Crêpes (Rest)",
+   "cat": "reste",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Flädle"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "gluten",
+    "laktose",
+    "ei"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "knoedel_rest",
+   "name": "Knödel (Rest)",
+   "cat": "reste",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Semmelknödel",
+    "Kartoffelknödel"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "gluten",
+    "laktose",
+    "ei"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "tofu",
+   "name": "Tofu (natur)",
+   "cat": "feinkost",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "soja"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "raeuchertofu",
+   "name": "Räuchertofu",
+   "cat": "feinkost",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "soja"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tempeh",
+   "name": "Tempeh",
+   "cat": "feinkost",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "soja"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "pesto",
+   "name": "Pesto (grün)",
+   "cat": "feinkost",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "Basilikumpesto"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose",
+    "nuss"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pesto_rosso",
+   "name": "Pesto rosso",
+   "cat": "feinkost",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "Tomatenpesto"
+   ],
+   "diet": "veggie",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "hummus",
+   "name": "Hummus",
+   "cat": "feinkost",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "sesam"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "gnocchi",
+   "name": "Gnocchi (Kühlregal)",
+   "cat": "feinkost",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Schupfnudeln"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "spaetzle",
+   "name": "Spätzle",
+   "cat": "feinkost",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Knöpfle"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "gluten",
+    "ei"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "blaetterteig",
+   "name": "Blätterteig",
+   "cat": "feinkost",
+   "unit": "Rolle",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pizzateig",
+   "name": "Pizzateig (Kühlregal)",
+   "cat": "feinkost",
+   "unit": "Rolle",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "yufka",
+   "name": "Yufka / Filoteig",
+   "cat": "feinkost",
+   "unit": "Pck",
+   "basic": false,
+   "aliases": [
+    "Filoteig"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tortellini",
+   "name": "Tortellini / Ravioli (frisch)",
+   "cat": "feinkost",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Ravioli"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "gluten",
+    "laktose",
+    "ei"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "vegane_wuerstchen",
+   "name": "Vegane Würstchen",
+   "cat": "feinkost",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "soja"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "vegan_hack",
+   "name": "Veganes Hack",
+   "cat": "feinkost",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Sojahack"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten",
+    "soja"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "oliven",
+   "name": "Oliven",
+   "cat": "feinkost",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kimchi",
+   "name": "Kimchi",
+   "cat": "feinkost",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "fisch",
+    "krebstiere"
+   ],
+   "hot": true,
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "brot",
+   "name": "Brot (auch altbacken)",
+   "cat": "brot",
+   "unit": "Scheibe",
+   "basic": false,
+   "aliases": [
+    "Mischbrot",
+    "Bauernbrot",
+    "altes Brot"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "broetchen",
+   "name": "Brötchen",
+   "cat": "brot",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Semmel",
+    "Schrippe"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "baguette",
+   "name": "Baguette / Ciabatta",
+   "cat": "brot",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Ciabatta"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "toast",
+   "name": "Toastbrot",
+   "cat": "brot",
+   "unit": "Scheibe",
+   "basic": false,
+   "aliases": [
+    "Sandwichtoast"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "tortilla",
+   "name": "Tortilla-Wraps",
+   "cat": "brot",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Wraps"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "fladenbrot",
+   "name": "Fladenbrot / Pita",
+   "cat": "brot",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Pita",
+    "Naan"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "leftover": true
+  },
+  {
+   "id": "paniermehl",
+   "name": "Paniermehl",
+   "cat": "brot",
+   "unit": "g",
+   "basic": true,
+   "aliases": [
+    "Semmelbrösel"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "knödelbrot",
+   "name": "Knödelbrot",
+   "cat": "brot",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Semmelwürfel"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kekse",
+   "name": "Kekse / Löffelbiskuits",
+   "cat": "brot",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Butterkekse",
+    "Löffelbiskuit",
+    "Zwieback",
+    "Kuchenreste"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "gluten",
+    "laktose",
+    "ei"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "maismehl",
+   "name": "Maismehl / Masa Harina",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Masa Harina",
+    "Maisgrieß fein"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "graupen",
+   "name": "Perlgraupen",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Gerste"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "buchweizen",
+   "name": "Buchweizen",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kascha"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "hirse",
+   "name": "Hirse",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "nudeln",
+   "name": "Nudeln (trocken)",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Spaghetti",
+    "Penne",
+    "Pasta",
+    "Fusilli"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "lasagneplatten",
+   "name": "Lasagneplatten",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "reis",
+   "name": "Reis (roh)",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Basmati",
+    "Jasmin"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "risottoreis",
+   "name": "Risottoreis",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Arborio"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mie_nudeln",
+   "name": "Mie-/Ramen-Nudeln",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Ramen",
+    "Instantnudeln",
+    "Udon"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten",
+    "ei"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "reisnudeln",
+   "name": "Reisnudeln",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Glasnudeln"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "couscous",
+   "name": "Couscous",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "bulgur",
+   "name": "Bulgur",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "quinoa",
+   "name": "Quinoa",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "haferflocken",
+   "name": "Haferflocken",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Porridge"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "polenta",
+   "name": "Polenta / Maisgrieß",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "griess",
+   "name": "Grieß",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Weichweizengrieß"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "reispapier",
+   "name": "Reispapier",
+   "cat": "getreide",
+   "unit": "Pck",
+   "basic": false,
+   "aliases": [
+    "Frühlingsrollenpapier"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "spalterbsen",
+   "name": "Getrocknete Erbsen (Spalterbsen)",
+   "cat": "huelsen",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Schälerbsen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rote_linsen",
+   "name": "Rote Linsen",
+   "cat": "huelsen",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "linsen",
+   "name": "Linsen (braun/Beluga)",
+   "cat": "huelsen",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Belugalinsen",
+    "Tellerlinsen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kichererbsen",
+   "name": "Kichererbsen (Dose)",
+   "cat": "huelsen",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kidneybohnen",
+   "name": "Kidneybohnen (Dose)",
+   "cat": "huelsen",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "weisse_bohnen",
+   "name": "Weiße Bohnen (Dose)",
+   "cat": "huelsen",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [
+    "Cannellini"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "schwarze_bohnen",
+   "name": "Schwarze Bohnen (Dose)",
+   "cat": "huelsen",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sardinen",
+   "name": "Sardinen (Dose)",
+   "cat": "konserven",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [
+    "Ölsardinen"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "artischocken",
+   "name": "Artischockenherzen (Glas)",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "paprika_glas",
+   "name": "Geröstete Paprika (Glas)",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "Pimientos"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "preiselbeeren",
+   "name": "Preiselbeeren (Glas)",
+   "cat": "konserven",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Cranberrysauce"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "apfelmus",
+   "name": "Apfelmus",
+   "cat": "konserven",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Apfelmark"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kirschen_glas",
+   "name": "Sauerkirschen (Glas)",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "Schattenmorellen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tomaten_dose",
+   "name": "Gehackte Tomaten (Dose)",
+   "cat": "konserven",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [
+    "Stückige Tomaten",
+    "Pizzatomaten"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "passata",
+   "name": "Passierte Tomaten",
+   "cat": "konserven",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Passata"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tomatenmark",
+   "name": "Tomatenmark",
+   "cat": "konserven",
+   "unit": "EL",
+   "basic": true,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mais",
+   "name": "Mais (Dose)",
+   "cat": "konserven",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kokosmilch",
+   "name": "Kokosmilch",
+   "cat": "konserven",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "getrocknete_tomaten",
+   "name": "Getrocknete Tomaten",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kapern",
+   "name": "Kapern",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "gewuerzgurken",
+   "name": "Gewürzgurken",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "Cornichons"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sauerkraut",
+   "name": "Sauerkraut",
+   "cat": "konserven",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "jalapenos",
+   "name": "Jalapeños (Glas)",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "eingelegte Peperoni"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "hot": true,
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sardellen",
+   "name": "Sardellen",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "Anchovis"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "ajvar",
+   "name": "Ajvar",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "Paprikapaste"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kondensmilch",
+   "name": "Kondensmilch (gezuckert)",
+   "cat": "konserven",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kokosraspeln",
+   "name": "Kokosraspeln",
+   "cat": "konserven",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kokosflocken"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "meerrettich",
+   "name": "Meerrettich (Glas)",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Kren"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "worcestershire",
+   "name": "Worcestershiresauce",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "bier",
+   "name": "Bier",
+   "cat": "saucen",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [
+    "Pils",
+    "Dunkelbier"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kaffee",
+   "name": "Kaffee / Espresso",
+   "cat": "saucen",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [
+    "Espresso"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "gemuesebruehe",
+   "name": "Gemüsebrühe",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": true,
+   "aliases": [
+    "Brühe",
+    "Bouillon"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "sellerie"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "senf",
+   "name": "Senf",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": true,
+   "aliases": [
+    "Dijonsenf"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "senf"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "ketchup",
+   "name": "Ketchup",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mayonnaise",
+   "name": "Mayonnaise",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Mayo"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "ei",
+    "senf"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sojasauce",
+   "name": "Sojasauce",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": true,
+   "aliases": [
+    "Shoyu",
+    "Tamari"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten",
+    "soja"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "fischsauce",
+   "name": "Fischsauce",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "currypaste",
+   "name": "Currypaste (rot/grün)",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Thai-Currypaste"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "hot": true,
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "sriracha",
+   "name": "Sriracha / Chilisauce",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Chilisauce",
+    "Sambal Oelek"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "hot": true,
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sesamoel",
+   "name": "Sesamöl (geröstet)",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "sesam"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "erdnussbutter",
+   "name": "Erdnussbutter",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Erdnussmus"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "erdnuss"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tahini",
+   "name": "Tahini",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Sesampaste"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "sesam"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "gochujang",
+   "name": "Gochujang",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "hot": true,
+   "availability": "spezial"
+  },
+  {
+   "id": "miso",
+   "name": "Miso-Paste",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten",
+    "soja"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "harissa",
+   "name": "Harissa",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "hot": true,
+   "availability": "supermarkt"
+  },
+  {
+   "id": "hoisin",
+   "name": "Hoisinsauce",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten",
+    "soja"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "austern_sauce",
+   "name": "Austernsauce",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "wasabi",
+   "name": "Wasabi",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "hot": true,
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "tamarinde",
+   "name": "Tamarindenpaste",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "spezial"
+  },
+  {
+   "id": "mirin",
+   "name": "Mirin / Reiswein",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Sake",
+    "Reiswein"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "chipotle",
+   "name": "Chipotle in Adobo",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "hot": true,
+   "availability": "spezial"
+  },
+  {
+   "id": "wein",
+   "name": "Wein (Rest, rot/weiß)",
+   "cat": "saucen",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [
+    "Rotwein",
+    "Weißwein"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "bbq_sauce",
+   "name": "BBQ-Sauce",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "honig",
+   "name": "Honig",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "ahornsirup",
+   "name": "Ahornsirup / Agavendicksaft",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Agavensirup"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "marmelade",
+   "name": "Marmelade",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Konfitüre"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "nussnougat",
+   "name": "Nuss-Nougat-Creme",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "veggie",
+   "allergens": [
+    "laktose",
+    "nuss"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "marzipan",
+   "name": "Marzipan-Rohmasse",
+   "cat": "backen",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "nuss"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mehl",
+   "name": "Mehl",
+   "cat": "backen",
+   "unit": "g",
+   "basic": true,
+   "aliases": [
+    "Weizenmehl"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "zucker",
+   "name": "Zucker",
+   "cat": "backen",
+   "unit": "g",
+   "basic": true,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "brauner_zucker",
+   "name": "Brauner Zucker",
+   "cat": "backen",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Rohrzucker"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "backpulver",
+   "name": "Backpulver",
+   "cat": "backen",
+   "unit": "TL",
+   "basic": true,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "natron",
+   "name": "Natron",
+   "cat": "backen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "hefe",
+   "name": "Hefe",
+   "cat": "backen",
+   "unit": "Pck",
+   "basic": false,
+   "aliases": [
+    "Trockenhefe"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "speisestaerke",
+   "name": "Speisestärke",
+   "cat": "backen",
+   "unit": "EL",
+   "basic": true,
+   "aliases": [
+    "Maisstärke"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "vanillezucker",
+   "name": "Vanillezucker",
+   "cat": "backen",
+   "unit": "Pck",
+   "basic": false,
+   "aliases": [
+    "Vanille"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "gelierzucker",
+   "name": "Gelierzucker",
+   "cat": "backen",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kakao",
+   "name": "Kakaopulver",
+   "cat": "backen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Backkakao"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "schokolade",
+   "name": "Schokolade",
+   "cat": "backen",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Zartbitter",
+    "Schokoreste"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "puderzucker",
+   "name": "Puderzucker",
+   "cat": "backen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "mohn",
+   "name": "Mohn",
+   "cat": "nuesse",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Backmohn"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "nuesse",
+   "name": "Nüsse (gemischt)",
+   "cat": "nuesse",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Walnüsse",
+    "Haselnüsse",
+    "Mandeln",
+    "Cashews"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "nuss"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "erdnuesse",
+   "name": "Erdnüsse",
+   "cat": "nuesse",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "erdnuss"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pinienkerne",
+   "name": "Pinienkerne",
+   "cat": "nuesse",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sesam",
+   "name": "Sesam",
+   "cat": "nuesse",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "sesam"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kerne",
+   "name": "Sonnenblumen-/Kürbiskerne",
+   "cat": "nuesse",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kürbiskerne",
+    "Sonnenblumenkerne"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "chia",
+   "name": "Chiasamen",
+   "cat": "nuesse",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Leinsamen",
+    "Chia"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rosinen",
+   "name": "Rosinen / Trockenobst",
+   "cat": "nuesse",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Cranberries",
+    "Datteln",
+    "Aprikosen getrocknet"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "oel",
+   "name": "Öl (neutral)",
+   "cat": "oel",
+   "unit": "EL",
+   "basic": true,
+   "aliases": [
+    "Rapsöl",
+    "Sonnenblumenöl"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "olivenoel",
+   "name": "Olivenöl",
+   "cat": "oel",
+   "unit": "EL",
+   "basic": true,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "essig",
+   "name": "Essig",
+   "cat": "oel",
+   "unit": "EL",
+   "basic": true,
+   "aliases": [
+    "Weißweinessig",
+    "Apfelessig"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "balsamico",
+   "name": "Balsamico",
+   "cat": "oel",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Aceto"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "reisessig",
+   "name": "Reisessig",
+   "cat": "oel",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "tk_erbsen",
+   "name": "Erbsen (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Erbsen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_spinat",
+   "name": "Spinat (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Rahmspinat"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "spinat"
+  },
+  {
+   "id": "tk_gemuese",
+   "name": "Gemüsemischung (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Wokgemüse",
+    "Buttergemüse"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_pommes",
+   "name": "Pommes / Wedges (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kartoffelwedges"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_kraeuter",
+   "name": "Kräuter (TK)",
+   "cat": "tk",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Kräutermischung"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_beeren",
+   "name": "Beeren (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Waldbeeren"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "beeren"
+  },
+  {
+   "id": "tk_edamame",
+   "name": "Edamame (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "soja"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "piment",
+   "name": "Piment",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "nelken",
+   "name": "Gewürznelken",
+   "cat": "gewuerze",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "wacholder",
+   "name": "Wacholderbeeren",
+   "cat": "gewuerze",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kardamom",
+   "name": "Kardamom",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "safran",
+   "name": "Safran",
+   "cat": "gewuerze",
+   "unit": "Prise",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "estragon",
+   "name": "Estragon (getrocknet)",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "salz",
+   "name": "Salz",
+   "cat": "gewuerze",
+   "unit": "Prise",
+   "basic": true,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "pfeffer",
+   "name": "Pfeffer",
+   "cat": "gewuerze",
+   "unit": "Prise",
+   "basic": true,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "paprikapulver",
+   "name": "Paprikapulver",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": true,
+   "aliases": [
+    "edelsüß",
+    "geräuchert"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "currypulver",
+   "name": "Currypulver",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": true,
+   "aliases": [
+    "Curry"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kreuzkuemmel",
+   "name": "Kreuzkümmel",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Cumin"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "koriander_gemahlen",
+   "name": "Koriander (gemahlen)",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kurkuma",
+   "name": "Kurkuma",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "garam_masala",
+   "name": "Garam Masala",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "chiliflocken",
+   "name": "Chiliflocken",
+   "cat": "gewuerze",
+   "unit": "Prise",
+   "basic": true,
+   "aliases": [
+    "Chilipulver",
+    "Cayenne"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "hot": true,
+   "availability": "supermarkt"
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": true,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "thymian",
+   "name": "Thymian (getrocknet)",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rosmarin",
+   "name": "Rosmarin (getrocknet)",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "italienische_kraeuter",
+   "name": "Italienische Kräuter",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": true,
+   "aliases": [
+    "Kräuter der Provence"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "muskat",
+   "name": "Muskatnuss",
+   "cat": "gewuerze",
+   "unit": "Prise",
+   "basic": false,
+   "aliases": [
+    "Muskat"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "zimt",
+   "name": "Zimt",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "lorbeer",
+   "name": "Lorbeerblatt",
+   "cat": "gewuerze",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kuemmel",
+   "name": "Kümmel",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "zaatar",
+   "name": "Za'atar",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "knoblauchpulver",
+   "name": "Knoblauchpulver",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "majoran",
+   "name": "Majoran",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sumach",
+   "name": "Sumach",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "ras_el_hanout",
+   "name": "Ras el Hanout",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "senfkoerner",
+   "name": "Senfkörner",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "senf"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "fenchelsaat",
+   "name": "Fenchelsaat",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "hefeflocken",
+   "name": "Hefeflocken",
+   "cat": "gewuerze",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "haehnchen_ganz",
+   "name": "Hähnchen (ganz)",
+   "cat": "fleisch",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Brathähnchen",
+    "Poularde"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rinderfilet",
+   "name": "Rinderfilet",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Filet am Stück"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "entenbrust",
+   "name": "Entenbrust",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Barbarie-Entenbrust"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rohschinken",
+   "name": "Rohschinken (Parma/Serrano)",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Parmaschinken",
+    "Serrano"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "jakobsmuscheln",
+   "name": "Jakobsmuscheln (TK)",
+   "cat": "fisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kammmuscheln"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "weichtiere"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "gelatine",
+   "name": "Gelatine (Blatt)",
+   "cat": "backen",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Blattgelatine",
+    "Agar-Agar als vegane Alternative"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "vanilleschote",
+   "name": "Vanilleschote",
+   "cat": "backen",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Bourbon-Vanille"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_brokkoli",
+   "name": "Brokkoli (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Brokkoliröschen TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "brokkoli"
+  },
+  {
+   "id": "tk_blumenkohl",
+   "name": "Blumenkohl (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Blumenkohlröschen TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "blumenkohl"
+  },
+  {
+   "id": "tk_rosenkohl",
+   "name": "Rosenkohl (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "rosenkohl"
+  },
+  {
+   "id": "tk_gruene_bohnen",
+   "name": "Grüne Bohnen (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Prinzessbohnen TK",
+    "Brechbohnen TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "gruene_bohnen"
+  },
+  {
+   "id": "tk_karotten",
+   "name": "Möhren (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Karotten TK",
+    "Babykarotten",
+    "Möhrenscheiben"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "moehre"
+  },
+  {
+   "id": "tk_paprika",
+   "name": "Paprikastreifen (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Paprika-Mix TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "paprika"
+  },
+  {
+   "id": "tk_zwiebeln",
+   "name": "Zwiebelwürfel (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Zwiebeln gehackt TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "zwiebel"
+  },
+  {
+   "id": "tk_knoblauch",
+   "name": "Knoblauch gehackt (TK)",
+   "cat": "tk",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Knoblauchwürfel TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "knoblauch"
+  },
+  {
+   "id": "tk_ingwer",
+   "name": "Ingwer gehackt (TK)",
+   "cat": "tk",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "ingwer"
+  },
+  {
+   "id": "tk_gruenkohl",
+   "name": "Grünkohl (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Grünkohl gehackt"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "gruenkohl"
+  },
+  {
+   "id": "tk_rotkohl",
+   "name": "Apfelrotkohl (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Rotkohl TK",
+    "Blaukraut TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "rotkohl"
+  },
+  {
+   "id": "tk_champignons",
+   "name": "Champignons (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Champignonscheiben TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "champignons"
+  },
+  {
+   "id": "tk_pilze",
+   "name": "Pilzmischung (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Steinpilze TK",
+    "Waldpilze"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "pilze_gemischt"
+  },
+  {
+   "id": "tk_lauch",
+   "name": "Lauchringe (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Porree TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "lauch"
+  },
+  {
+   "id": "tk_suesskartoffel",
+   "name": "Süßkartoffelwürfel (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "suesskartoffel"
+  },
+  {
+   "id": "tk_kuerbis",
+   "name": "Kürbiswürfel (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "kuerbis"
+  },
+  {
+   "id": "tk_spargel",
+   "name": "Spargel (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "grüner Spargel TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "spargel"
+  },
+  {
+   "id": "tk_mais",
+   "name": "Mais (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Maiskörner TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "mais"
+  },
+  {
+   "id": "tk_zuckerschoten",
+   "name": "Zuckerschoten (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kaiserschoten"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "zuckerschoten"
+  },
+  {
+   "id": "tk_wirsing",
+   "name": "Wirsing (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "wirsing"
+  },
+  {
+   "id": "tk_mangold",
+   "name": "Blattspinat/Mangold (TK, Blätter)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Mangold TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "mangold"
+  },
+  {
+   "id": "tk_suppengruen",
+   "name": "Suppengemüse (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Suppengrün TK"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "sellerie"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_wokgemuese",
+   "name": "Wokgemüse / Asia-Pfanne (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Asia-Gemüse"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_grillgemuese",
+   "name": "Grillgemüse mediterran (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Antipasti-Gemüse TK",
+    "Ofengemüse TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_kaisergemuese",
+   "name": "Kaisergemüse (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Brokkoli-Blumenkohl-Möhren"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_ratatouille",
+   "name": "Ratatouille-Gemüse (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_bratkartoffeln",
+   "name": "Bratkartoffeln (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_kroketten",
+   "name": "Kroketten / Rösti (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Rösti TK",
+    "Kartoffelpuffer TK"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_petersilie",
+   "name": "Petersilie (TK)",
+   "cat": "tk",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "petersilie"
+  },
+  {
+   "id": "tk_schnittlauch",
+   "name": "Schnittlauch (TK)",
+   "cat": "tk",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "schnittlauch"
+  },
+  {
+   "id": "tk_dill",
+   "name": "Dill (TK)",
+   "cat": "tk",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "dill"
+  },
+  {
+   "id": "tk_basilikum",
+   "name": "Basilikum (TK)",
+   "cat": "tk",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "basilikum"
+  },
+  {
+   "id": "tk_koriander",
+   "name": "Koriander (TK)",
+   "cat": "tk",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "koriander"
+  },
+  {
+   "id": "tk_kraeuter_ital",
+   "name": "Italienische Kräuter (TK)",
+   "cat": "tk",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_himbeeren",
+   "name": "Himbeeren (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "beeren"
+  },
+  {
+   "id": "tk_heidelbeeren",
+   "name": "Heidelbeeren (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Blaubeeren TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "beeren"
+  },
+  {
+   "id": "tk_erdbeeren",
+   "name": "Erdbeeren (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "beeren"
+  },
+  {
+   "id": "tk_kirschen",
+   "name": "Sauerkirschen (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kirschen TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "kirschen_glas"
+  },
+  {
+   "id": "tk_mango",
+   "name": "Mangowürfel (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "mango"
+  },
+  {
+   "id": "tk_ananas",
+   "name": "Ananasstücke (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "ananas"
+  },
+  {
+   "id": "tk_rhabarber",
+   "name": "Rhabarber (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "rhabarber"
+  },
+  {
+   "id": "tk_pflaumen",
+   "name": "Zwetschgen halbiert (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Pflaumen TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "pflaumen"
+  },
+  {
+   "id": "tk_smoothie_mix",
+   "name": "Smoothie-Mix (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Obstmix TK"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "tk_fischfilet",
+   "name": "Fischfilet natur (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Alaska-Seelachs TK",
+    "Kabeljau TK"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt",
+   "replaces": "weisser_fisch"
+  },
+  {
+   "id": "tk_lachs",
+   "name": "Lachsfilet (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "fish",
+   "allergens": [
+    "fisch"
+   ],
+   "availability": "supermarkt",
+   "replaces": "lachs"
+  },
+  {
+   "id": "tk_garnelen",
+   "name": "Garnelen (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Shrimps TK"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "krebstiere"
+   ],
+   "availability": "supermarkt",
+   "replaces": "garnelen"
+  },
+  {
+   "id": "tk_calamari",
+   "name": "Tintenfischringe (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Calamari TK"
+   ],
+   "diet": "fish",
+   "allergens": [
+    "weichtiere"
+   ],
+   "availability": "supermarkt",
+   "replaces": "tintenfisch"
+  },
+  {
+   "id": "tk_haehnchenbrust",
+   "name": "Hähnchenbrustfilet (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Hähnchen TK"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "haehnchenbrust"
+  },
+  {
+   "id": "tk_hack",
+   "name": "Hackfleisch (TK)",
+   "cat": "tk",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "hackfleisch"
+  },
+  {
+   "id": "tk_blaetterteig",
+   "name": "Blätterteig (TK, Platten)",
+   "cat": "tk",
+   "unit": "Pck",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "replaces": "blaetterteig"
+  },
+  {
+   "id": "tk_strudelteig",
+   "name": "Strudel-/Filoteig (TK)",
+   "cat": "tk",
+   "unit": "Pck",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "replaces": "yufka"
+  },
+  {
+   "id": "tk_aufbackbroetchen",
+   "name": "Aufbackbrötchen (TK)",
+   "cat": "tk",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Baguette TK"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "replaces": "broetchen"
+  },
+  {
+   "id": "tk_pizzaboden",
+   "name": "Pizzaboden (TK)",
+   "cat": "tk",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "gluten"
+   ],
+   "availability": "supermarkt",
+   "replaces": "pizzateig"
+  },
+  {
+   "id": "suppengruen",
+   "name": "Suppengrün (Bund)",
+   "cat": "gemuese",
+   "unit": "Bund",
+   "basic": false,
+   "aliases": [
+    "Suppengemüse"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "sellerie"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "salatmix",
+   "name": "Salatmix (Beutel, geschnitten)",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Pflücksalat",
+    "Salatmischung"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "salat"
+  },
+  {
+   "id": "krautsalat_mix",
+   "name": "Weißkohl/Krautsalat geschnitten (Beutel)",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Kohl geraspelt"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "weisskohl"
+  },
+  {
+   "id": "zucchini_spiralen",
+   "name": "Gemüse-Spiralen (Zucchini/Möhre)",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Zoodles"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "zucchini"
+  },
+  {
+   "id": "pfannengemuese_frisch",
+   "name": "Pfannengemüse geschnitten (Kühlregal)",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Gemüsepfanne frisch"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "rote_bete_vorgegart",
+   "name": "Rote Bete vorgegart",
+   "cat": "gemuese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Rote Bete vakuum"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "rote_bete"
+  },
+  {
+   "id": "rotkohl_glas",
+   "name": "Apfelrotkohl (Glas)",
+   "cat": "konserven",
+   "unit": "Glas",
+   "basic": false,
+   "aliases": [
+    "Rotkohl Glas"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt",
+   "replaces": "rotkohl"
+  },
+  {
+   "id": "reibekaese",
+   "name": "Reibekäse (Gouda/Emmentaler)",
+   "cat": "kaese",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "geriebener Käse",
+    "Pizzakäse"
+   ],
+   "diet": "veggie",
+   "allergens": [
+    "laktose"
+   ],
+   "availability": "supermarkt",
+   "replaces": "gouda"
+  },
+  {
+   "id": "rettich",
+   "name": "Rettich / Daikon",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Daikon",
+    "weißer Rettich"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "granatapfel",
+   "name": "Granatapfel",
+   "cat": "obst",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Granatapfelkerne"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "schweinebauch",
+   "name": "Schweinebauch",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Bauchfleisch",
+    "Pork Belly"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "haehnchenfluegel",
+   "name": "Hähnchenflügel",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Chicken Wings"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sucuk",
+   "name": "Sucuk",
+   "cat": "fleisch",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "türkische Knoblauchwurst"
+   ],
+   "diet": "meat",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "klebreis",
+   "name": "Sushireis / Rundkornreis",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Sushireis",
+    "Klebreis"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "kichererbsenmehl",
+   "name": "Kichererbsenmehl",
+   "cat": "huelsen",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Besan"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "bambussprossen",
+   "name": "Bambussprossen (Dose)",
+   "cat": "konserven",
+   "unit": "Dose",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "nori",
+   "name": "Nori-Algenblätter",
+   "cat": "konserven",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Sushi-Algen"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "chilioel",
+   "name": "Chiliöl / Chili Crisp",
+   "cat": "saucen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Chili Crisp"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert",
+   "hot": true
+  },
+  {
+   "id": "ketjap_manis",
+   "name": "Ketjap Manis (süße Sojasauce)",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Kecap Manis"
+   ],
+   "diet": "vegan",
+   "allergens": [
+    "soja",
+    "gluten"
+   ],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "granatapfelsirup",
+   "name": "Granatapfelsirup",
+   "cat": "saucen",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [
+    "Granatapfelmelasse",
+    "Nar Ekşisi"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "spezial"
+  },
+  {
+   "id": "rosenwasser",
+   "name": "Rosenwasser",
+   "cat": "backen",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Orangenblütenwasser"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "spezial"
+  },
+  {
+   "id": "pistazien",
+   "name": "Pistazien",
+   "cat": "nuesse",
+   "unit": "g",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [
+    "nuss"
+   ],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "kokosoel",
+   "name": "Kokosöl",
+   "cat": "oel",
+   "unit": "EL",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "sternanis",
+   "name": "Sternanis",
+   "cat": "gewuerze",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "fuenf_gewuerze",
+   "name": "Fünf-Gewürze-Pulver",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Five Spice"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "schwarzkuemmel",
+   "name": "Schwarzkümmel",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Nigella"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "minze_getrocknet",
+   "name": "Minze (getrocknet)",
+   "cat": "gewuerze",
+   "unit": "TL",
+   "basic": false,
+   "aliases": [
+    "Nane"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "buchweizenmehl",
+   "name": "Buchweizenmehl",
+   "cat": "getreide",
+   "unit": "g",
+   "basic": false,
+   "aliases": [
+    "Galette-Mehl"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "gut_sortiert"
+  },
+  {
+   "id": "chicoree",
+   "name": "Chicorée",
+   "cat": "gemuese",
+   "unit": "Stk",
+   "basic": false,
+   "aliases": [
+    "Endivie"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  },
+  {
+   "id": "apfelsaft",
+   "name": "Apfelsaft / Cidre",
+   "cat": "konserven",
+   "unit": "ml",
+   "basic": false,
+   "aliases": [
+    "Cidre",
+    "Apfelwein"
+   ],
+   "diet": "vegan",
+   "allergens": [],
+   "availability": "supermarkt"
+  }
+ ],
+ "groups": [
+  {
+   "id": "gemuese",
+   "name": "Gemüse nach Wahl",
+   "members": [
+    "paprika",
+    "zucchini",
+    "aubergine",
+    "moehre",
+    "brokkoli",
+    "blumenkohl",
+    "champignons",
+    "lauch",
+    "tomate",
+    "kirschtomaten",
+    "spinat",
+    "kuerbis",
+    "fenchel",
+    "gruene_bohnen",
+    "zuckerschoten",
+    "spitzkohl",
+    "weisskohl",
+    "pak_choi",
+    "suesskartoffel",
+    "mais",
+    "tk_erbsen",
+    "tk_gemuese",
+    "gemuese_gegart",
+    "kohlrabi",
+    "rosenkohl",
+    "spargel",
+    "staudensellerie",
+    "pilze_gemischt",
+    "pastinake",
+    "tk_brokkoli",
+    "tk_blumenkohl",
+    "tk_rosenkohl",
+    "tk_gruene_bohnen",
+    "tk_karotten",
+    "tk_paprika",
+    "tk_champignons",
+    "tk_pilze",
+    "tk_lauch",
+    "tk_suesskartoffel",
+    "tk_kuerbis",
+    "tk_spargel",
+    "tk_mais",
+    "tk_zuckerschoten",
+    "tk_spinat",
+    "krautsalat_mix",
+    "zucchini_spiralen",
+    "tk_wokgemuese",
+    "tk_suppengruen",
+    "tk_kaisergemuese",
+    "tk_ratatouille",
+    "tk_grillgemuese",
+    "pfannengemuese_frisch"
+   ]
+  },
+  {
+   "id": "ofengemuese",
+   "name": "Ofentaugliches Gemüse",
+   "members": [
+    "kartoffel",
+    "suesskartoffel",
+    "moehre",
+    "paprika",
+    "zucchini",
+    "aubergine",
+    "brokkoli",
+    "blumenkohl",
+    "kuerbis",
+    "fenchel",
+    "rote_zwiebel",
+    "zwiebel",
+    "rosenkohl",
+    "pastinake",
+    "rote_bete",
+    "champignons",
+    "sellerie",
+    "kohlrabi",
+    "tk_brokkoli",
+    "tk_blumenkohl",
+    "tk_rosenkohl",
+    "tk_karotten",
+    "tk_paprika",
+    "tk_zwiebeln",
+    "tk_champignons",
+    "tk_suesskartoffel",
+    "tk_kuerbis",
+    "zucchini_spiralen",
+    "rote_bete_vorgegart",
+    "tk_grillgemuese",
+    "tk_ratatouille"
+   ]
+  },
+  {
+   "id": "blattgruen",
+   "name": "Blattgrün",
+   "members": [
+    "spinat",
+    "rucola",
+    "salat",
+    "feldsalat",
+    "mangold",
+    "pak_choi",
+    "tk_spinat",
+    "gruenkohl",
+    "wirsing",
+    "chinakohl",
+    "salatmix"
+   ]
+  },
+  {
+   "id": "kaese_ueberbacken",
+   "name": "Käse zum Überbacken",
+   "members": [
+    "gouda",
+    "emmentaler",
+    "mozzarella",
+    "cheddar",
+    "parmesan",
+    "camembert",
+    "reibekaese_vegan",
+    "feta",
+    "ziegenkaese",
+    "reibekaese"
+   ]
+  },
+  {
+   "id": "kaese_hart",
+   "name": "Hartkäse zum Reiben",
+   "members": [
+    "parmesan",
+    "emmentaler",
+    "reibekaese_vegan",
+    "reibekaese"
+   ]
+  },
+  {
+   "id": "fleischreste",
+   "name": "Fleischreste",
+   "members": [
+    "haehnchen_rest",
+    "braten_rest",
+    "kochschinken",
+    "schinkenwuerfel",
+    "lyoner",
+    "salami",
+    "wuerstchen",
+    "speck"
+   ]
+  },
+  {
+   "id": "wurst",
+   "name": "Wurst & Aufschnitt",
+   "members": [
+    "kochschinken",
+    "salami",
+    "lyoner",
+    "wuerstchen",
+    "speck",
+    "schinkenwuerfel"
+   ]
+  },
+  {
+   "id": "protein_brat",
+   "name": "Was zum Anbraten (Protein)",
+   "members": [
+    "haehnchenbrust",
+    "haehnchen_rest",
+    "hackfleisch",
+    "tofu",
+    "raeuchertofu",
+    "tempeh",
+    "garnelen",
+    "vegan_hack",
+    "schweinefilet",
+    "kichererbsen",
+    "halloumi",
+    "tk_garnelen",
+    "tk_haehnchenbrust"
+   ]
+  },
+  {
+   "id": "kraeuter",
+   "name": "Frische Kräuter",
+   "members": [
+    "petersilie",
+    "schnittlauch",
+    "basilikum",
+    "koriander",
+    "dill",
+    "minze",
+    "thymian_frisch",
+    "rosmarin_frisch",
+    "salbei",
+    "tk_kraeuter",
+    "tk_petersilie",
+    "tk_schnittlauch",
+    "tk_dill",
+    "tk_basilikum",
+    "tk_koriander",
+    "tk_kraeuter_ital"
+   ]
+  },
+  {
+   "id": "nuesse_kerne",
+   "name": "Nüsse oder Kerne",
+   "members": [
+    "nuesse",
+    "erdnuesse",
+    "pinienkerne",
+    "kerne",
+    "sesam"
+   ]
+  },
+  {
+   "id": "beilage_gekocht",
+   "name": "Gekochte Beilage (Rest)",
+   "members": [
+    "reis_gekocht",
+    "nudeln_gekocht",
+    "kartoffeln_gekocht",
+    "couscous_gekocht",
+    "linsen_gekocht",
+    "knoedel_rest"
+   ]
+  },
+  {
+   "id": "bohnen",
+   "name": "Bohnen/Hülsenfrüchte (Dose)",
+   "members": [
+    "kichererbsen",
+    "kidneybohnen",
+    "weisse_bohnen",
+    "schwarze_bohnen",
+    "linsen_gekocht"
+   ]
+  },
+  {
+   "id": "obst",
+   "name": "Obst nach Wahl",
+   "members": [
+    "apfel",
+    "banane",
+    "birne",
+    "beeren",
+    "mango",
+    "ananas",
+    "trauben",
+    "orange",
+    "tk_beeren",
+    "pflaumen",
+    "johannisbeeren",
+    "rhabarber",
+    "tk_himbeeren",
+    "tk_heidelbeeren",
+    "tk_erdbeeren",
+    "tk_mango",
+    "tk_ananas",
+    "tk_rhabarber",
+    "tk_pflaumen",
+    "tk_smoothie_mix"
+   ]
+  },
+  {
+   "id": "brotreste",
+   "name": "Brotreste",
+   "members": [
+    "brot",
+    "broetchen",
+    "baguette",
+    "toast",
+    "fladenbrot",
+    "tk_aufbackbroetchen"
+   ]
+  },
+  {
+   "id": "cremig",
+   "name": "Was Cremiges",
+   "members": [
+    "sahne",
+    "creme_fraiche",
+    "schmand",
+    "frischkaese",
+    "kochsahne_pflanzlich",
+    "joghurt",
+    "quark",
+    "ricotta"
+   ]
+  },
+  {
+   "id": "milch_any",
+   "name": "Milch oder Pflanzendrink",
+   "members": [
+    "milch",
+    "pflanzendrink"
+   ]
+  },
+  {
+   "id": "fett",
+   "name": "Butter, Margarine oder Öl",
+   "members": [
+    "butter",
+    "margarine",
+    "oel"
+   ]
+  }
+ ]
+}

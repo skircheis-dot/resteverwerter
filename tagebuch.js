@@ -120,9 +120,84 @@ function targets(k=cur()){
  const water=pl.water??(w?Math.round(w*35/250)*250:2000);
  return {ok,bmr,tdee,kcal,low,w,water,p:kcal*sp.p/4,c:kcal*sp.c/4,f:kcal*sp.f/9};
 }
+/* ---------- Stille Kopplung mit dem Promillerechner ----------
+   Beide Apps liegen auf skircheis-dot.github.io und teilen sich damit localStorage.
+   Hier wird nur gelesen: Getränke aus 'promillerechner' erscheinen als Snacks (nicht änderbar, nicht gespeichert).
+   Umgekehrt liest der Promillerechner unsere Mahlzeiten aus 'rv-diary'. Fehlt die andere App, passiert nichts. */
+// kcal je 100 ml für Katalog-Getränke des Promillerechners (Alkohol + Zucker, grobe Durchschnittswerte)
+const PR_K100 = {pils05:42,export05:45,weizen05:48,schwarz05:42,koelsch02:42,mass:52,bock05:62,dbock05:70,radler05:40,cider:45,alkfrei05:25,
+ wein02:72,rose02:70,schorle:40,sekt01:80,champ01:75,gluehwein:95,alcopop:65,schnaps2:224,wodka2:224,korn2:180,obstler2:224,tequila2:213,ouzo2:240,
+ kraeuter:250,weinbrand2:205,rum4:224,gin4:224,whisky:224,pastis:255,amaretto2:300,eierlikoer:280,cremelik4:330};
+// kcal je Glas für Longdrinks/Cocktails (Standardglas des Promillerechners)
+const PR_GLAS = {ld_wodka_e:[240,185],ld_cuba:[240,180],ld_gin:[240,165],ld_whisky:[240,180],ld_wodka_o:[240,185],ld_kraeuter:[240,175],ld_mule:[210,170],
+ ld_campari:[190,160],ld_pastis:[240,125],aperol:[180,160],hugo:[220,165],ld_glueh:[220,260],c_espresso:[125,230],c_mojito:[180,215],c_caipi:[130,240],
+ c_pina:[180,330],c_longisland:[205,280],c_margarita:[110,200],c_daiquiri:[95,180],c_cosmo:[120,200],c_maitai:[130,260],c_sotb:[140,250],
+ c_sunrise:[150,220],c_white:[100,300],c_negroni:[110,200],c_oldfash:[80,170],c_martini:[90,180]};
+const PR_SP = {wodka:40,rum:40,gin:40,whisky:40,tequila:38,korn:32,weinbrand:36,pastis:45,kraeuter:35,amaretto:28,likoer:20,aperitif:11,campari:25,
+ kaffeelikoer:20,orangenlikoer:40,cachaca:40,wermut:15,kokoslikoer:21,sambuca:38,eierlikoer:20};
+const PR_SUESS = {kraeuter:25,amaretto:30,likoer:30,aperitif:25,campari:25,kaffeelikoer:40,orangenlikoer:25,kokoslikoer:35,sambuca:35,eierlikoer:30,wermut:15}; // g Zucker je 100 ml
+const PR_MISCH = {cola:42,energy:45,tonic:35,limo:40,ginger:35,saft:45,prosecco:80,champagner:75,gluehwein:95,espresso:2,sahne:200}; // kcal je 100 ml
+function prDrink(e){ // -> {name, ml, kcal, alc}
+ const ml0=Number(e.groesse)||0;
+ if(e.id==='mix'){
+  const m=e.mix||{}, teile=m.teile||(m.sp?[{sp:m.sp,cl:m.cl||4}]:[]); let ml=0,kc=0,alc=0;
+  for(const t of teile){ const v=(+t.cl||0)*10, pct=PR_SP[t.sp]??40, a=v*pct/100*0.789; ml+=v; alc+=a; kc+=a*7+v/100*(PR_SUESS[t.sp]||0)*4; }
+  const dazu=(m.mischer&&m.mischer!=='keiner'&&m.mml>0?[{m:m.mischer,ml:m.mml}]:[]).concat(m.extra||[]);
+  for(const x of dazu){ ml+=+x.ml||0; kc+=(+x.ml||0)/100*(PR_MISCH[x.m]||0); if(x.m==='prosecco'||x.m==='champagner') alc+=(+x.ml||0)*0.11*0.789; }
+  return {name:'Longdrink (selbst gemixt)',ml,kcal:kc,alc};
+ }
+ if(e.id==='eigen'){ const ml=+e.ml||330, pct=+e.pct||5, alc=ml*pct/100*0.789; return {name:`Getränk ${pct.toString().replace('.',',')} %`,ml,kcal:alc*7+ml*0.15,alc}; }
+ if(PR_GLAS[e.id]){ const [g,k]=PR_GLAS[e.id], ml=ml0||g; return {name:PR_NAMES[e.id]||'Cocktail',ml,kcal:k*ml/g,alc:null}; }
+ const ml=ml0||PR_STD[e.id]||330; return {name:PR_NAMES[e.id]||'Getränk',ml,kcal:(PR_K100[e.id]||60)*ml/100,alc:null};
+}
+const PR_STD = {schnaps2:20,wodka2:20,korn2:20,obstler2:20,tequila2:20,ouzo2:20,kraeuter:20,weinbrand2:20,amaretto2:20,eierlikoer:20,pils05:500,export05:500,weizen05:500,schwarz05:500,koelsch02:200,mass:1000,bock05:500,dbock05:500,radler05:500,cider:330,alkfrei05:500,
+ wein02:200,rose02:200,schorle:250,sekt01:100,champ01:100,gluehwein:200,alcopop:275,rum4:40,gin4:40,whisky:40,pastis:40,cremelik4:40};
+const PR_NAMES = {pils05:'Pils',export05:'Export/Helles',weizen05:'Weizen',schwarz05:'Schwarzbier',koelsch02:'Kölsch',mass:'Festbier/Märzen',bock05:'Bockbier',
+ dbock05:'Doppelbock',radler05:'Radler',cider:'Cider',alkfrei05:'Bier alkoholfrei',wein02:'Wein',rose02:'Rosé',schorle:'Weinschorle',sekt01:'Sekt/Prosecco',
+ champ01:'Champagner',gluehwein:'Glühwein',alcopop:'Alcopop',schnaps2:'Schnaps',wodka2:'Wodka',korn2:'Korn',obstler2:'Obstler',tequila2:'Tequila',ouzo2:'Ouzo',
+ kraeuter:'Kräuterlikör',weinbrand2:'Weinbrand',rum4:'Rum',gin4:'Gin',whisky:'Whisky',pastis:'Pastis',amaretto2:'Amaretto',eierlikoer:'Eierlikör',
+ cremelik4:'Sahnelikör',ld_wodka_e:'Wodka-E',ld_cuba:'Cuba Libre',ld_gin:'Gin Tonic',ld_whisky:'Whisky-Cola',ld_wodka_o:'Wodka-O',ld_kraeuter:'Kräuterlikör-E',
+ ld_mule:'Moscow Mule',ld_campari:'Campari-O',ld_pastis:'Pastis mit Wasser',aperol:'Aperol Spritz',hugo:'Hugo',ld_glueh:'Glühwein mit Schuss',
+ c_espresso:'Espresso Martini',c_mojito:'Mojito',c_caipi:'Caipirinha',c_pina:'Piña Colada',c_longisland:'Long Island Iced Tea',c_margarita:'Margarita',
+ c_daiquiri:'Daiquiri',c_cosmo:'Cosmopolitan',c_maitai:'Mai Tai',c_sotb:'Sex on the Beach',c_sunrise:'Tequila Sunrise',c_white:'White Russian',
+ c_negroni:'Negroni',c_oldfash:'Old Fashioned',c_martini:'Martini (Dry)'};
+const norm1 = s=>String(s||'').trim().toLowerCase();
+let prCache=null, prRaw=null;
+function prDrinksByDay(){ // {dateKey:[virtuelle Einträge]} für die aktuelle Person
+ let raw=null; try{ raw=localStorage.getItem('promillerechner'); }catch(e){}
+ const who=person().id;
+ if(!raw){ prCache=null; return null; }
+ if(raw===prRaw&&prCache&&prCache.who===who) return prCache.map;
+ let z=null; try{ z=JSON.parse(raw); }catch(e){ return null; }
+ if(!z) return null;
+ // Person zuordnen: gleicher Name, sonst ist die aktive Promille-Person „ich“
+ const pn=norm1(person().name), me=(RV.me&&RV.me())||profiles()[0];
+ let src=null;
+ if(z.person&&norm1(z.person.name)===pn) src=z;
+ else for(const [id,e] of Object.entries(z.personen||{})) if(id!==z.person?.id&&norm1(e.name)===pn){ src=e.daten; break; }
+ if(!src&&(!me||me.id===who)&&!profiles().some(p=>p.id!==who&&norm1(p.name)===norm1(z.person?.name))) src=z;
+ const map={};
+ if(src){
+  const seen=new Set(), all=[];
+  for(const a of (src.tagebuch||[])) for(const e of (a.eintraege||[])) all.push(e);
+  for(const e of ((src.detail||{}).eintraege||[])) all.push(e);
+  for(const e of all){
+   if(e.art!=='g'||!e.ts) continue;
+   const key=e.ts+':'+e.id; if(seen.has(key)) continue; seen.add(key);
+   const d=new Date(e.ts*60000); if(d.getHours()<5) d.setDate(d.getDate()-1); // Nacht zählt zum Abend davor
+   const k=dkey(d), x=prDrink(e);
+   (map[k]=map[k]||[]).push({id:'pr:'+key,meal:'snack',kind:'promille',name:x.name,brand:'',qty:Math.round(x.ml),unit:'ml',kcal:Math.round(x.kcal),p:0,c:0,f:0,ts:e.ts});
+  }
+  for(const k in map) map[k].sort((a,b)=>a.ts-b.ts);
+ }
+ prRaw=raw; prCache={who,map}; return map;
+}
+function prItems(k){ const m=prDrinksByDay(); return (m&&m[k])||[]; }
+function allItems(k){ return day(k).items.concat(prItems(k)); }
+
 function sums(k){
- const d=day(k), s={kcal:0,p:0,c:0,f:0,act:0,water:d.water||0,n:d.items.length};
- for(const it of d.items){ s.kcal+=it.kcal||0; s.p+=it.p||0; s.c+=it.c||0; s.f+=it.f||0; }
+ const d=day(k), its=allItems(k), s={kcal:0,p:0,c:0,f:0,act:0,water:d.water||0,n:its.length};
+ for(const it of its){ s.kcal+=it.kcal||0; s.p+=it.p||0; s.c+=it.c||0; s.f+=it.f||0; }
  for(const a of d.act) s.act+=a.kcal||0;
  return s;
 }
@@ -316,10 +391,10 @@ function vHeute(el){
   ${planned.map(x=>`<div class="tb-item"><span class="tb-it" style="flex:1"><b>${esc(x.recipe.name)}</b><span class="tb-small tb-mute">${esc(mealName(x.meal))} · 1 Portion${x.recipe.nutrition?.kcal?` · ${fmt(x.recipe.nutrition.kcal)} kcal`:''}</span></span><button class="tb-btn sm" data-take="${esc(x.slot+':'+x.rid)}">Gegessen</button></div>`).join('')}</div>`;
  // Mahlzeiten
  for(const [m,mn] of MEALS){
-  const its=d.items.filter(i=>i.meal===m), sk=its.reduce((a,i)=>a+i.kcal,0);
+  const its=allItems(k).filter(i=>i.meal===m), sk=its.reduce((a,i)=>a+i.kcal,0);
   h+=`<div class="tb-card tb-meal"><div class="tb-row"><div class="tb-sp"><h3>${mn}</h3><span class="tb-small tb-mute">${fmt(sk)} von ~${fmt(t.kcal*MEAL_SHARE[m])} kcal</span></div>
    <button class="tb-ib" data-scan="${m}" aria-label="${mn}: Barcode scannen">${ICON.scan}</button><button class="tb-ib acc" data-add="${m}" aria-label="${mn}: Eintrag hinzufügen">${ICON.plus}</button></div>
-   ${its.length?`<div style="margin-top:8px">${its.map(i=>`<div class="tb-item"><button class="tb-it" data-edit="${i.id}"><b>${esc(i.name)}</b><span class="tb-small tb-mute">${esc(qtyText(i))}${i.brand?' · '+esc(i.brand):''} · ${fmt(i.p)} E / ${fmt(i.c)} K / ${fmt(i.f)} F</span></button><span style="font-weight:700">${fmt(i.kcal)}</span><button class="tb-del" data-del="${i.id}" aria-label="${esc(i.name)} löschen">${ICON.x}</button></div>`).join('')}</div>`:''}
+   ${its.length?`<div style="margin-top:8px">${its.map(i=>i.kind==='promille'?`<div class="tb-item"><span class="tb-it" style="flex:1"><b>${esc(i.name)}</b><span class="tb-small tb-mute">${fmt(i.qty)} ml · aus dem Promillerechner</span></span><span style="font-weight:700">${fmt(i.kcal)}</span></div>`:`<div class="tb-item"><button class="tb-it" data-edit="${i.id}"><b>${esc(i.name)}</b><span class="tb-small tb-mute">${esc(qtyText(i))}${i.brand?' · '+esc(i.brand):''} · ${fmt(i.p)} E / ${fmt(i.c)} K / ${fmt(i.f)} F</span></button><span style="font-weight:700">${fmt(i.kcal)}</span><button class="tb-del" data-del="${i.id}" aria-label="${esc(i.name)} löschen">${ICON.x}</button></div>`).join('')}</div>`:''}
   </div>`;
  }
  // Aktivitäten

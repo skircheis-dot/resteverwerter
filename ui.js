@@ -40,7 +40,7 @@ function route(){
  area=a==='start'?'home':a; tab=t;
  document.body.dataset.area=area==='mehr'?'home2':area;
  closeSheet(true);
- render(); window.scrollTo(0,0);
+ render(); ($('#scroller')||window).scrollTo(0,0);
 }
 function go(h){ if(location.hash==='#'+h) route(); else location.hash=h; }
 function render(){
@@ -49,7 +49,7 @@ function render(){
  $('#tabbar').innerHTML=A?A.tabs.map(([id,n,ic])=>`<a href="#${area}-${id}"${id===tab?' aria-current="page"':''}>${ic}${esc(n)}${badgeFor(area,id)}</a>`).join(''):'';
  $('#title').textContent=A?A.name:(area==='mehr'?'Einstellungen':'');
  $('#acts').innerHTML='';
- document.querySelector('meta[name=theme-color]').content=area==='kochen'?'#ff4a1c':area==='planen'?'#2f54ff':area==='tagebuch'?'#c4f24a':'#ffffff';
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--hg').trim()||'#f2f2f7';
  if(area==='home') return renderHome();
  if(area==='mehr') return renderMehr();
  const fn={rezepte:renderRezepte,reste:renderReste,geraete:renderGeraete,kochmodus:renderKochTab,woche:renderWoche,einkauf:renderEinkauf,personen:renderPersonen}[tab];

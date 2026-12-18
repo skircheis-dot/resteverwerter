@@ -13,9 +13,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d0d0d);--card:light-dark(#f4f3ef,#1a1a1a);--card2:light-dark(#ffffff,#222);--line:light-dark(#e6e4dd,#2c2c2c);--soft:light-dark(#eceae4,#252525);
@@ -373,14 +370,136 @@ body.noscroll{overflow:hidden}
 .osum{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:8px}
 .osum li{background:var(--card);border-radius:16px;padding:12px 16px;display:grid;gap:2px}.osum b{font-size:13px;color:var(--mute)}
 </style>
+<style id="design">
+/* Design 3: iOS-Stil wie der Promillerechner. Nur Optik, überschreibt das Alte. */
+:root{
+ --hg:#000;--karte:#151518;--feld:#222226;--feld2:#1c1c20;--rand:#2c2c31;--linie:rgba(255,255,255,.08);--text:#f5f5f7;--grau:#8e8e96;
+ --akzent:#f2b23a;--akzent-weich:rgba(242,178,58,.16);--rot:#ff6369;--gelb:#f5d04a;--gruen:#3ccf7a;
+ --schatten:none;--leiste:rgba(28,28,32,.72);--seg-on:#3a3a40;
+ --zahl:"SF Pro Rounded",ui-rounded,-apple-system,system-ui,sans-serif;
+ --k:#ff7a1a;--p:#2b7cf0;--t:#b9e84a;
+ --k-weich:rgba(255,122,26,.16);--p-weich:rgba(43,124,240,.18);--t-weich:rgba(185,232,74,.16);
+ color-scheme:dark light}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){
+ --hg:#f2f2f7;--karte:#fff;--feld:#f2f2f6;--feld2:#f4f4f7;--rand:#e3e3e8;--linie:rgba(0,0,0,.07);--text:#111114;--grau:#82828b;
+ --akzent:#e39a12;--akzent-weich:rgba(227,154,18,.14);--rot:#e5484d;--gelb:#b58900;--gruen:#1f9d55;
+ --schatten:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);--leiste:rgba(255,255,255,.72);--seg-on:#fff;
+ --k:#f26a0a;--p:#1f6fe0;--t:#9fd62e;--k-weich:rgba(242,106,10,.12);--p-weich:rgba(31,111,224,.12);--t-weich:rgba(120,170,20,.15)}}
+:root[data-theme=light]{
+ --hg:#f2f2f7;--karte:#fff;--feld:#f2f2f6;--feld2:#f4f4f7;--rand:#e3e3e8;--linie:rgba(0,0,0,.07);--text:#111114;--grau:#82828b;
+ --akzent:#e39a12;--akzent-weich:rgba(227,154,18,.14);--rot:#e5484d;--gelb:#b58900;--gruen:#1f9d55;
+ --schatten:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);--leiste:rgba(255,255,255,.72);--seg-on:#fff;
+ --k:#f26a0a;--p:#1f6fe0;--t:#9fd62e;--k-weich:rgba(242,106,10,.12);--p-weich:rgba(31,111,224,.12);--t-weich:rgba(120,170,20,.15);color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+/* alte Variablen auf die neuen legen */
+:root{--bg:var(--hg);--card:var(--karte);--card2:var(--seg-on);--soft:var(--feld);--line:var(--rand);--ink:var(--text);--mute:var(--grau);
+ --bad:var(--rot);--ok:var(--gruen);--warn:var(--gelb);--accent:var(--akzent);--accent-ink:#16181d;--accent-weich:var(--akzent-weich);
+ --fh:-apple-system,"SF Pro Display",system-ui,sans-serif;--fb:-apple-system,system-ui,sans-serif;--r:24px}
+body[data-area=kochen]{--accent:var(--k);--accent-ink:#fff;--accent-weich:var(--k-weich)}
+body[data-area=planen]{--accent:var(--p);--accent-ink:#fff;--accent-weich:var(--p-weich)}
+body[data-area=tagebuch]{--accent:var(--t);--accent-ink:#10140a;--accent-weich:var(--t-weich)}
+/* Grundlage + App-Rahmen: eigener Scroll-Container, damit Leisten in Safari kleben */
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:var(--hg);color:var(--text);font-family:var(--fb);font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+#scroller{position:fixed;inset:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+main{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,h4{font-family:var(--fh);font-stretch:normal;letter-spacing:-.02em}
+@keyframes rein{from{opacity:0;transform:translateY(6px)}}
+#main>*{animation:rein .25s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Kopf */
+.bar{background:color-mix(in srgb,var(--hg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--linie)}
+.bar h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.home{color:var(--accent)}
+body[data-area=tagebuch] .home{color:var(--text)}
+.ib{width:38px;height:38px;border-radius:50%;background:var(--karte);box-shadow:var(--schatten)}
+.ib svg{width:21px;height:21px}
+.hello h1{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.hello p{font-size:13px;font-weight:600;color:var(--grau);order:-1}
+.lead h2{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.lead p.mute{font-size:15px}
+/* Karten */
+.card,.pcard,.rc,.dev,.day,.qa,.empty,.og,.osum li{background:var(--karte);border-radius:24px;box-shadow:var(--schatten)}
+.pcard{padding:20px 18px}
+.pcard h3,.rc h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.pcard h4{font-size:13.5px;font-weight:600;color:var(--grau)}
+.rc .t{background:var(--feld);border-radius:16px;font-family:var(--zahl);font-variant-numeric:tabular-nums}
+.stat{background:var(--feld);border-radius:16px;padding:11px 13px}
+.stat b{font-family:var(--zahl);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.03em;font-size:25px}
+.stat span{font-size:12px;font-weight:600}
+.stat.hi{background:var(--accent-weich);color:var(--text)}.stat.hi b{color:var(--accent)}
+.tile{border-radius:24px;box-shadow:var(--schatten)}
+.tile h2{font-weight:800;letter-spacing:-.035em}
+.qa{border-radius:20px;min-height:62px}
+.qa i{width:36px;height:36px;border-radius:11px}
+.qa i svg{width:19px;height:19px}
+.tag{background:var(--feld);font-weight:600}
+.tag.ok{background:rgba(60,207,122,.14);color:var(--gruen)}
+.tag.miss{background:rgba(245,208,74,.16);color:var(--gelb)}
+/* Felder */
+.field{font-size:13.5px;font-weight:600;color:var(--grau)}
+.field input,.field select,.field textarea,input.in{background:var(--karte);border:1.5px solid transparent;border-radius:14px;font-size:17px;font-weight:500;-webkit-appearance:none;appearance:none;box-shadow:var(--schatten)}
+.pcard .field input,.pcard .field select,.pcard input.in,.dlg .field input,.dlg input.in,.sheet input.in{background:var(--feld)!important;box-shadow:none}
+.field input:focus-visible,.field select:focus-visible,input.in:focus-visible,.field textarea:focus-visible{box-shadow:none;border-color:var(--accent)}
+/* Knöpfe */
+.btn{border-radius:18px;font-weight:700;font-size:16px;min-height:50px}
+.btn.big{min-height:56px;font-size:17px}
+.btn.sm{border-radius:14px;min-height:38px;font-size:14px;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--karte);color:var(--text);box-shadow:var(--schatten);font-weight:600}
+.pcard .btn.ghost,.dlg .btn.ghost,.sheet .btn.ghost{background:var(--feld)!important;box-shadow:none}
+.btn:active,.chip:active,.qa:active,.tile:active,.rc:active{filter:brightness(.94)}
+.chip{background:var(--karte);box-shadow:var(--schatten);font-weight:600;min-height:40px}
+.card .chip,.day .chip,.pcard .chip,.dev .chip,.dlg .chip,.sheet .chip,.danger .chip{background:var(--feld);box-shadow:none}
+.chip[aria-pressed=true],.card .chip[aria-pressed=true],.pcard .chip[aria-pressed=true],.onb .chip[aria-pressed=true],.dlg .chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+body[data-area=home2] .chip[aria-pressed=true],.onb .chip[aria-pressed=true]{background:var(--akzent);color:#16181d}
+.seg{background:var(--feld);border-radius:12px;padding:3px}
+.bar~#main>.wrap>.seg,.tray .seg{background:var(--karte);box-shadow:var(--schatten)}
+.seg button{border-radius:9px;font-size:14px;font-weight:600;color:var(--grau);min-height:36px}
+.seg button[aria-pressed=true]{background:var(--seg-on);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.tray .seg button[aria-pressed=true]{background:var(--feld)}
+.badge{background:var(--rot);color:#fff;font-weight:700}
+/* Tab-Leiste: schwebend, Milchglas */
+.tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;gap:2px;padding:6px;border-radius:32px;border:1px solid var(--linie);background:var(--leiste);box-shadow:0 10px 30px rgba(0,0,0,.18);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.tabbar a{border-radius:26px;font-size:10.5px;font-weight:600;color:var(--grau);padding:7px 2px 6px;min-height:52px;gap:3px}
+.tabbar a::before,.tabbar a::after{display:none!important}
+.tabbar a[aria-current=page]{color:var(--accent);background:var(--accent-weich);font-weight:700}
+body[data-area=tagebuch] .tabbar a[aria-current=page]{color:var(--text)}
+.tabbar a[aria-current=page] svg{stroke-width:2.3}
+.tabbar .badge{position:absolute;top:3px;left:calc(50% + 4px);min-width:18px;height:18px;font-size:11px;border:2px solid var(--karte)}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px));border-radius:16px}
+/* Listen */
+.meal{border-top:1px solid var(--linie)}
+/* Blätter / Dialoge */
+.dlg{background:rgba(8,9,12,.82)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .dlg{background:rgba(30,30,35,.45)}}
+:root[data-theme=light] .dlg{background:rgba(30,30,35,.45)}
+.dlg>div{background:var(--karte);border-radius:26px 26px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom,0px));max-height:92vh;max-width:540px}
+.sheet{background:var(--hg)}
+/* Einrichtung */
+.onb{background:var(--hg)}
+.onb .seg{background:var(--karte);box-shadow:var(--schatten)}.onb .seg button[aria-pressed=true]{background:var(--feld)}
+.og{background:var(--karte)}
+.og[aria-pressed=true]{background:var(--karte);color:var(--text);box-shadow:inset 0 0 0 2px var(--c),var(--schatten)}
+.odots i.on{background:var(--akzent)}
+.onb .btn.primary{background:var(--akzent);color:#16181d}
+.step{color:var(--accent)}
+body[data-area=tagebuch] .step{color:var(--grau)}
+/* Gefahr */
+.danger{background:var(--karte);box-shadow:var(--schatten);border-radius:24px}
+.danger .btn,.btn.wipe{background:var(--rot);color:#fff;border-radius:14px;min-height:54px;font-size:17px}
+.tray{background:color-mix(in srgb,var(--hg) 88%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--linie);top:calc(58px + var(--safe-t))}
+</style>
 </head>
 <body data-area="home">
+<div id="scroller">
 <header class="bar"><div class="wrap">
  <a class="home" href="#start" aria-label="Zur Startseite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>Start</a>
  <h1 id="title"></h1>
  <div class="acts" id="acts"></div>
 </div></header>
 <main id="main"><div class="wrap lead"><p class="mute">Lädt…</p></div></main>
+</div>
 <nav class="tabbar" id="tabbar" aria-label="Bereich"></nav>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"></div>
 <div class="cook" id="cook" hidden role="dialog" aria-modal="true" aria-label="Kochmodus"></div>

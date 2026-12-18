@@ -22,7 +22,7 @@ const I={
  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
 const AREAS={
- kochen:{name:'Kochen',tabs:[['geraete','1 Geräte',I.oven],['reste','2 Reste',I.fridge],['rezepte','3 Rezepte',I.pot],['kochmodus','Kochmodus',I.chef]]},
+ kochen:{name:'Kochen',tabs:[['geraete','1 Geräte',I.oven],['reste','2 Reste',I.fridge],['rezepte','3 Rezepte',I.pot],['einkauf','4 Einkauf',I.cart],['kochmodus','Kochmodus',I.chef]]},
  planen:{name:'Planen',tabs:[['woche','Woche',I.cal],['einkauf','Einkauf',I.cart],['personen','Personen',I.people]]},
  tagebuch:{name:'Tagebuch',tabs:[['heute','Heute',I.book]]}
 };
@@ -58,7 +58,7 @@ function render(){
 }
 function badgeFor(a,t){
  if(a==='kochen'&&t==='reste') return `<span class="badge">${S.have.length||''}</span>`;
- if(a==='planen'&&t==='einkauf') return `<span class="badge">${S.list.filter(x=>!x.done).length||''}</span>`;
+ if((a==='planen'||a==='kochen')&&t==='einkauf') return `<span class="badge">${S.list.filter(x=>!x.done).length||''}</span>`;
  return '';
 }
 function acts(html){ $('#acts').innerHTML=html; }
@@ -610,7 +610,7 @@ function shopStep(r,its,start){
   if(b.dataset.gi!=null){ const i=+b.dataset.gi; got.has(i)?got.delete(i):got.add(i); return draw(); }
   const s=b.dataset.s; if(!s) return;
   for(const i of got){ const id=its[i].id; if(id&&!S.have.includes(id)){ S.have.push(id); S.sample=false; } }
-  if(s==='list'){ const n=its.filter((_,i)=>!got.has(i)); n.forEach(addItem); save(); closeDlg(); closeSheet(true); toast(`${n.length} auf der Einkaufsliste`); go('planen-einkauf'); }
+  if(s==='list'){ const n=its.filter((_,i)=>!got.has(i)); n.forEach(addItem); save(); closeDlg(); closeSheet(true); toast(`${n.length} auf der Einkaufsliste`); go(area==='planen'?'planen-einkauf':'kochen-einkauf'); }
   if(s==='cook'){ save(); closeDlg(); start(); }
  });
  draw();

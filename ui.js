@@ -143,12 +143,12 @@ function renderReste(){
  else groups=CAT.filter(c=>c.loc===S.loc).map(c=>({name:esc(c.name),items:all.filter(i=>i.cat===c.id)})).filter(g=>g.items.length);
  const keepFocus=document.activeElement?.id==='q';
  main().innerHTML=`<div class="tray"><div class="wrap">
-   <div class="row" style="justify-content:space-between;margin-bottom:8px"><b><span class="step">Schritt 2 von 3</span>${S.have.length} Reste${S.sample?' <span class="small mute">(Beispiel)</span>':''}</b><span class="row"><button class="btn ghost sm" data-a="clear"${S.have.length?'':' disabled'}>Alle weg</button><a class="btn primary sm" href="#kochen-rezepte">Weiter: Rezepte</a></span></div>
+   <div class="row" style="justify-content:space-between;margin-bottom:8px;flex-wrap:nowrap"><b><span class="step">Schritt 2 von 3</span>${S.have.length} Reste${S.sample?' <span class="small mute">(Beispiel)</span>':''}</b><span class="row"><button class="btn ghost sm" data-a="clear"${S.have.length?'':' disabled'}>Alle weg</button><a class="btn primary sm" href="#kochen-rezepte">Rezepte ›</a></span></div>
    <div class="scrollx">${S.have.length?S.have.map(id=>`<button class="chip" data-rm="${esc(id)}" aria-label="${esc(ingName(id))} entfernen">${esc(ingName(id))}${ICO.x}</button>`).join(''):'<span class="small mute">Tipp unten an, was weg muss.</span>'}</div>
+   ${q?'':`<div class="seg locs" role="tablist">${LOCS.map(([id,n])=>{ const c=S.have.filter(h=>catById[ING[h]?.cat]?.loc===id).length; return `<button data-loc="${id}" aria-pressed="${S.loc===id}">${n}${c?` · ${c}`:''}</button>`; }).join('')}</div>`}
   </div></div>
   <div class="wrap">
    <label class="search" style="margin-top:14px">${I.search}<input class="in" id="q" type="search" placeholder="Zutat suchen, z. B. Zucchini" autocomplete="off" value="${esc(ingQ)}"></label>
-   ${q?'':`<div class="seg locs" role="tablist">${LOCS.map(([id,n])=>{ const c=S.have.filter(h=>catById[ING[h]?.cat]?.loc===id).length; return `<button data-loc="${id}" aria-pressed="${S.loc===id}">${n}${c?` · ${c}`:''}</button>`; }).join('')}</div>`}
    ${q||S.loc==='vorrat'||S.loc==='gewuerze'?`<div class="row" style="margin-top:12px"><button class="chip" data-a="basic" aria-pressed="${basicMode}">Basisvorrat bearbeiten</button><span class="small mute">${basicMode?'Tipp an, was immer im Haus ist.':`${S.basics.length} Sachen gelten als immer da.`}</span></div>`:''}
    ${groups.map(g=>`<div class="cat"><h4>${g.name}</h4><div class="chips">${g.items.map(i=>{ const isB=B.has(i.id); return basicMode?`<button class="chip${isB?' basic':''}" data-basic="${esc(i.id)}" aria-pressed="${isB}">${esc(i.name)}</button>`:`<button class="chip${isB?' basic':''}" data-ing="${esc(i.id)}" aria-pressed="${H.has(i.id)}">${esc(i.name)}</button>`; }).join('')}</div></div>`).join('')}
    ${basicMode?'':'<div class="dice"><a class="btn primary big" href="#kochen-rezepte">Weiter: Rezepte</a></div>'}

@@ -337,6 +337,34 @@ body[data-area=home] main{padding-bottom:calc(24px + var(--safe-b))}
 .toast button{color:var(--accent);font-weight:800;min-height:36px}
 body[data-area=tagebuch] .toast button{color:inherit;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Einrichtung beim ersten Start */
+.onb{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;justify-content:center}
+.onb[hidden]{display:none}
+body.noscroll{overflow:hidden}
+.obox{width:100%;max-width:620px;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 12px) 20px calc(var(--safe-b) + 16px)}
+.otop{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:8px;min-height:50px}
+.otop .ib{font-size:30px;line-height:1;background:var(--card);border-radius:50%;width:44px;height:44px}
+.otop .btn{justify-self:end}
+.odots{display:flex;justify-content:center;gap:6px}.odots i{width:22px;height:6px;border-radius:3px;background:var(--soft)}.odots i.on{background:var(--ink)}
+.obody{flex:1;overflow-y:auto;padding:22px 2px 12px;-webkit-overflow-scrolling:touch}
+.obody h1{font-size:clamp(34px,8vw,48px);margin-bottom:8px}
+.obody h4{margin:22px 0 10px}
+.obody>.chips,.obody>.seg,.obody>.form,.obody>input{margin-top:18px}
+.in.big{min-height:62px;font-size:22px;padding:0 18px}
+.ogoals{display:grid;gap:10px;margin-top:20px}
+@media(min-width:560px){.ogoals{grid-template-columns:1fr 1fr}}
+.og{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:var(--r);background:var(--card);min-height:70px;transition:transform .12s}
+.og:active{transform:scale(.98)}
+.og i{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--c);position:relative}
+.og[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.og[aria-pressed=true] i{background:var(--c);box-shadow:none}
+.og[aria-pressed=true] i::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.og span{display:grid;gap:2px}.og b{font-size:17px}.og small{font-size:13px;opacity:.7}
+.ofoot{display:grid;gap:8px;padding-top:10px}.ofoot .btn{width:100%}
+.ofoot .btn[disabled]{opacity:.35}
+.osum{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:8px}
+.osum li{background:var(--card);border-radius:16px;padding:12px 16px;display:grid;gap:2px}.osum b{font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body data-area="home">

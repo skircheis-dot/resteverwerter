@@ -570,6 +570,7 @@ function renderMehr(){
  main().innerHTML=`<div class="wrap"><div class="lead"><h2>Einstellungen</h2></div>
   <div class="pgrid">
    <div class="pcard"><h3>Das bin ich</h3><p class="small mute" style="margin:6px 0 10px">Für Begrüßung und Tagebuch auf diesem Gerät.</p><div class="chips">${S.profiles.map(p=>`<button class="chip" data-me="${p.id}" aria-pressed="${S.me===p.id}">${esc(p.name)}</button>`).join('')}</div><p class="small" style="margin-top:10px"><a href="#planen-personen">Profile bearbeiten</a></p></div>
+   <div class="pcard"><h3>Einrichtung</h3><p class="small mute" style="margin:6px 0 12px">Vorhaben, Ernährung, Mitesser und Geräte nochmal Schritt für Schritt durchgehen.</p><button class="btn ghost" data-x="onb" style="background:var(--bg)">Neu einrichten</button></div>
    <div class="pcard"><h3>Auf ein anderes Gerät</h3><p class="small mute" style="margin:6px 0 12px">Ohne Cloud: Code erzeugen, auf dem anderen Gerät einfügen. Überträgt Profile, Reste, Pläne und Einkaufsliste.</p><button class="btn" data-x="exp">${I.share}Alles übertragen</button></div>
    <div class="pcard"><h3>Code einfügen</h3><p class="small mute" style="margin:6px 0 12px">Rezept, Woche oder alles von einem anderen Gerät übernehmen.</p><label class="field"><textarea id="impTxt" placeholder="RV1.…"></textarea></label><div class="row" style="margin-top:10px"><button class="btn primary" data-x="imp">Übernehmen</button></div></div>
    <div class="pcard"><h3>Zurücksetzen</h3><p class="small mute" style="margin:6px 0 12px">Löscht alles auf diesem Gerät: Profile, Pläne, Listen.</p><button class="btn ghost" data-x="reset" style="background:var(--bg)">Alles löschen</button></div>
@@ -577,6 +578,7 @@ function renderMehr(){
   <p class="small mute" style="margin-top:24px">${RECIPES.length} Rezepte · ${Object.keys(ING).length} Zutaten · alles bleibt auf diesem Gerät.</p></div>`;
  main().onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.me){ S.me=b.dataset.me; save(); renderMehr(); }
+  if(b.dataset.x==='onb') openOnboarding();
   if(b.dataset.x==='exp') shareDialog('all');
   if(b.dataset.x==='imp'){ const v=$('#impTxt').value.trim(); if(v) doImport(v); }
   if(b.dataset.x==='reset') dialog('<h3>Wirklich alles löschen?</h3><p class="mute">Das lässt sich nicht rückgängig machen.</p><div class="row"><button class="btn" data-ok="1">Ja, löschen</button><button class="btn ghost" data-close>Abbrechen</button></div>',ev=>{ if(ev.target.closest('[data-ok]')){ try{ localStorage.removeItem(KEY); }catch(_){} location.hash='#start'; location.reload(); } });
@@ -593,6 +595,56 @@ window.RV={
  addToList(o){ addItem(o); save(); }
 };
 
+
+/* ---------- Erster Start: Einrichtung ---------- */
+const GOALS=[['reste','Reste verwerten','Was weg muss, wird Essen','k'],['lecker','Einfach lecker kochen','Kalorien egal, Hauptsache gut','k'],['neu','Neues ausprobieren','Weltküche und Sterneküche','k'],['planen','Woche planen','Plan und Einkaufsliste','p'],['mealprep','Mealprep','Einmal vorkochen, Tage essen','p'],['abnehmen','Abnehmen','Kalorien im Blick, Tagebuch','t'],['fit','Fit & Muskelaufbau','Mehr Eiweiß, Sport im Blick','t']];
+let OB=null;
+function obSteps(){ const g=S.goals||[]; return ['ziel','name','diet','mit','dev',...(g.includes('abnehmen')||g.includes('fit')?['kcal']:[]),'fertig']; }
+function openOnboarding(){ OB={i:0}; if(!S.goals) S.goals=[]; if(S.sample&&S.onb) S.dev={}; let el=$('#onb'); if(!el){ el=document.createElement('div'); el.id='onb'; el.className='onb'; document.body.appendChild(el); } el.hidden=false; document.body.classList.add('noscroll'); renderOnb(); }
+function closeOnboarding(to){ S.onb=0; save(); const el=$('#onb'); if(el){ el.hidden=true; el.innerHTML=''; } document.body.classList.remove('noscroll'); OB=null; if(to) go(to); else render(); }
+function renderOnb(){
+ const el=$('#onb'), st=obSteps(), k=st[OB.i], me=S.profiles.find(p=>p.id===S.me)||S.profiles[0], g=S.goals;
+ const others=S.profiles.filter(p=>p.id!==me.id);
+ const chip=(attr,val,on,txt)=>`<button class="chip" data-${attr}="${esc(val)}" aria-pressed="${on}">${txt}</button>`;
+ let body='', can=true;
+ if(k==='ziel'){ body=`<h1>Was hast du vor?</h1><p class="mute">Such dir aus, was passt. Mehreres geht.</p><div class="ogoals">${GOALS.map(([id,n,sub,c])=>`<button class="og" data-goal="${id}" aria-pressed="${g.includes(id)}" style="--c:var(--${c})"><i></i><span><b>${n}</b><small>${sub}</small></span></button>`).join('')}</div>`; can=g.length>0; }
+ if(k==='name') body=`<h1>Wie heißt du?</h1><p class="mute">Damit wir dich begrüßen können. Bleibt auf diesem Gerät.</p><input class="in big" id="obName" maxlength="24" autocomplete="given-name" placeholder="Dein Vorname" value="${me.name==='Ich'?'':esc(me.name)}">`;
+ if(k==='diet') body=`<h1>Wie isst du?</h1><div class="chips">${PDIET.map(([v,n])=>chip('od',v,me.diet===v,n)).join('')}</div><h4>Verträgst du was nicht?</h4><div class="chips">${ALLERG.map(([v,n])=>chip('oa',v,me.allergens.includes(v),n)).join('')}</div><h4>Wie scharf?</h4><div class="seg">${SPICE.map(([v,n])=>`<button data-osp="${v}" aria-pressed="${(me.spice??2)===v}">${n}</button>`).join('')}</div>`;
+ if(k==='mit') body=`<h1>Wer isst mit?</h1><p class="mute">Jede Person bekommt ein eigenes Profil. Vorlieben kannst du später unter Planen › Personen feinjustieren.</p><div class="chips">${chip('x','',true,esc(S.profiles.length&&me.name!=='Ich'?me.name:'Ich'))}${others.map(p=>`<button class="chip" data-orm="${p.id}" aria-pressed="true">${esc(p.name)} <span aria-hidden="true">×</span></button>`).join('')}</div><div class="row" style="margin-top:14px;flex-wrap:nowrap"><input class="in" id="obMit" maxlength="24" placeholder="Name, z. B. Anna" autocomplete="off"><button class="btn" data-oadd="1">${I.plus}</button></div><p class="small mute" style="margin-top:10px">${others.length?'':'Nur du? Dann einfach weiter.'}</p>`;
+ if(k==='dev') body=`<h1>Womit kochst du?</h1><p class="mute">Nichts gewählt heißt: alles. Feiner geht's später unter Kochen › Geräte.</p><div class="chips">${DEVICES.map(d=>chip('odv',d.id,!!S.dev[d.id],d.name)).join('')}</div>`;
+ if(k==='kcal') body=`<h1>Dein Kalorienbedarf</h1><p class="mute">Optional. Damit passen Rezeptmengen, Wochenplan und Tagebuch zu dir.</p><div class="form">
+   <label class="field">Geschlecht<select data-of="sex"><option value="">–</option>${[['w','weiblich'],['m','männlich'],['d','divers']].map(([v,n])=>`<option value="${v}"${me.sex===v?' selected':''}>${n}</option>`).join('')}</select></label>
+   <label class="field">Alter<input data-of="age" type="number" inputmode="numeric" placeholder="Jahre" value="${esc(me.age)}"></label>
+   <label class="field">Größe<input data-of="h" type="number" inputmode="numeric" placeholder="cm" value="${esc(me.h)}"></label>
+   <label class="field">Gewicht<input data-of="w" type="number" inputmode="decimal" placeholder="kg" value="${esc(me.w)}"></label>
+   <label class="field">Bewegung<select data-of="act">${[['1.2','Kaum, Büro'],['1.375','Leicht, 1–2× Sport'],['1.55','Aktiv, 3–4× Sport'],['1.725','Sehr aktiv, 5–6×'],['1.9','Extrem']].map(([v,n])=>`<option value="${v}"${me.act===v?' selected':''}>${n}</option>`).join('')}</select></label>
+   <label class="field">Ziel<select data-of="goal">${[['-400','Abnehmen'],['0','Halten'],['300','Aufbauen']].map(([v,n])=>`<option value="${v}"${me.goal===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="stats" id="obk" style="margin-top:14px">${kcalHtml(me)}</div>`;
+ if(k==='fertig'){ const tgt=g.includes('abnehmen')||g.includes('fit')?['tagebuch','Zum Tagebuch']:g.includes('planen')||g.includes('mealprep')?['planen-woche','Woche planen']:['kochen-reste','Reste eintragen'];
+  body=`<h1>Passt${me.name!=='Ich'?', '+esc(me.name):''}!</h1><p class="mute">Alles gespeichert. Ändern kannst du es jederzeit unter Planen › Personen oder in den Einstellungen.</p><ul class="osum"><li><b>Vorhaben</b>${esc(g.map(id=>GOALS.find(x=>x[0]===id)[1]).join(', '))}</li><li><b>Ernährung</b>${esc(PDIET.find(x=>x[0]===me.diet)[1])}${me.allergens.length?`, verträgt nicht: ${esc(me.allergens.map(a=>ALLERG.find(x=>x[0]===a)[1]).join(', '))}`:''}</li><li><b>Es essen mit</b>${esc(S.profiles.map(p=>p.name).join(', '))}</li><li><b>Geräte</b>${esc(Object.keys(S.dev).map(d=>DEV[d]?.name).filter(Boolean).join(', ')||'Alle')}</li>${kcalNeed(me)?`<li><b>Bedarf</b>${kcalNeed(me).day.toLocaleString('de-DE')} kcal am Tag</li>`:''}</ul><div class="ofoot"><button class="btn primary big" data-ogo="${tgt[0]}">${tgt[1]}</button><button class="btn ghost" data-ogo="start">Zur Startseite</button></div>`; }
+ const last=k==='fertig';
+ el.innerHTML=`<div class="obox" role="dialog" aria-modal="true" aria-label="Einrichtung"><div class="otop">${OB.i?`<button class="ib" data-oback="1" aria-label="Zurück">‹</button>`:'<span></span>'}<div class="odots">${st.map((_,j)=>`<i${j<=OB.i?' class="on"':''}></i>`).join('')}</div>${last?'<span></span>':'<button class="btn ghost sm" data-oskip="1">Später</button>'}</div><div class="obody">${body}</div>${last?'':`<div class="ofoot"><button class="btn primary big" data-onext="1"${can?'':' disabled'}>${OB.i?'Weiter':'Los geht\'s'}</button></div>`}</div>`;
+ el.onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(d.goal){ const i=g.indexOf(d.goal); i<0?g.push(d.goal):g.splice(i,1); if(d.goal==='abnehmen'&&i<0) me.goal='-400'; if(d.goal==='fit'&&i<0&&!g.includes('abnehmen')) me.goal='300'; }
+  else if(d.od) me.diet=d.od;
+  else if(d.oa){ const i=me.allergens.indexOf(d.oa); i<0?me.allergens.push(d.oa):me.allergens.splice(i,1); }
+  else if(d.osp!=null) me.spice=+d.osp;
+  else if(d.oadd){ const v=$('#obMit').value.trim(); if(!v) return $('#obMit').focus(); const np=newProfile(v); np.diet=me.diet; S.profiles.push(np); S.eaters.push(np.id); }
+  else if(d.orm){ S.profiles=S.profiles.filter(p=>p.id!==d.orm); S.eaters=S.eaters.filter(x=>x!==d.orm); }
+  else if(d.odv){ if(S.dev[d.odv]) delete S.dev[d.odv]; else S.dev[d.odv]=[]; }
+  else if(d.onext){ obSave(); OB.i=Math.min(OB.i+1,obSteps().length-1); }
+  else if(d.oback){ obSave(); OB.i=Math.max(0,OB.i-1); }
+  else if(d.oskip){ obSave(); return closeOnboarding(); }
+  else if(d.ogo) return closeOnboarding(d.ogo==='start'?null:d.ogo);
+  else return;
+  S.dice=null; save(); renderOnb(); if(d.oadd) $('#obMit')?.focus();
+ };
+ el.oninput=e=>{ const f=e.target.dataset.of; if(!f) return; me[f]=e.target.value; save(); $('#obk').innerHTML=kcalHtml(me); };
+ el.onkeydown=e=>{ if(e.key!=='Enter') return; if(e.target.id==='obMit'){ e.preventDefault(); el.querySelector('[data-oadd]').click(); } else if(e.target.id==='obName'){ e.preventDefault(); el.querySelector('[data-onext]').click(); } };
+ function obSave(){ const n=$('#obName'); if(n) me.name=n.value.trim()||'Ich'; }
+ el.querySelector('.obody').scrollTop=0;
+}
+
 /* ---------- Start ---------- */
 (async function start(){
  try{
@@ -600,6 +652,7 @@ window.RV={
   setData(i,r);
  }catch(e){ main().innerHTML='<div class="wrap lead"><h2>Hoppla</h2><p class="mute">Die Rezeptdaten konnten nicht geladen werden. Bitte neu laden.</p></div>'; return; }
  route();
+ if(S.onb&&!location.hash.startsWith('#import')) openOnboarding();
  if(S.cook&&RBY[S.cook.rid]&&location.hash==='#kochen-kochmodus') openCook();
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }

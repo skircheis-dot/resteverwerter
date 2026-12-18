@@ -47,7 +47,7 @@ let S=load();
 function load(){
  let s=null; try{ s=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
  const d={v:2,dev:{},have:[],basics:null,list:[],f:{effort:[],time:0,miss:2,diet:'',sort:'reste',mode:'reste',meal:'',q:'',av:''},loc:'kuehlschrank',serv:{},sample:false,profiles:null,eaters:null,me:null,plans:{},sel:{week:null},recent:[],cook:null,more:false};
- if(!s){ d.have=SAMPLE.slice(); d.dev={herd:[],airfryer:[]}; d.sample=true; s={}; }
+ if(!s){ d.have=SAMPLE.slice(); d.dev={herd:[],airfryer:[]}; d.sample=true; d.onb=1; s={}; }
  const o=Object.assign(d,s,{f:Object.assign(d.f,s.f||{})});
  if(!Array.isArray(o.profiles)||!o.profiles.length){
   const me=newProfile('Ich');

@@ -40,7 +40,7 @@ function route(){
  area=a==='start'?'home':a; tab=t;
  document.body.dataset.area=area==='mehr'?'home2':area;
  closeSheet(true);
- render(); ($('#scroller')||window).scrollTo(0,0);
+ render(); $('#scroller')?.scrollTo(0,0); window.scrollTo(0,0);
 }
 function go(h){ if(location.hash==='#'+h) route(); else location.hash=h; }
 function render(){

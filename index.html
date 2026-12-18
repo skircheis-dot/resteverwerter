@@ -43,6 +43,18 @@ a{color:inherit}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .scrollx{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.scrollx::-webkit-scrollbar{display:none}.scrollx>*{flex:none}
 
+/* Eingebettet (Claude-Artifact): normal scrollen, der Rahmen ist dort nicht bildschirmhoch */
+.embed,.embed body{height:auto;overflow:visible}
+.embed #scroller{position:static;overflow:visible}
+.embed .tabbar{position:sticky;top:calc(58px + var(--safe-t));left:auto;right:auto;bottom:auto;margin:6px auto 4px;width:calc(100% - 24px);z-index:29}
+.embed main{padding-bottom:40px}
+.embed .tray{top:calc(132px + var(--safe-t))}
+.embed .toast{bottom:auto;top:80px}
+.embed .onb{position:absolute;inset:0 0 auto 0;min-height:100%;align-items:flex-start}
+.embed .obox{display:block}
+.embed .obody{overflow:visible}
+.embed .dlg{position:absolute;inset:0 0 auto 0;min-height:100%;place-items:start center;padding-top:70px}
+.embed .dlg>div{border-radius:26px;max-height:none}
 /* Kopf */
 .bar{position:sticky;top:0;z-index:30;background:var(--bg);padding-top:var(--safe-t)}
 .bar .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
@@ -492,6 +504,7 @@ body[data-area=tagebuch] .step{color:var(--grau)}
 </style>
 </head>
 <body data-area="home">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embed")}catch(e){document.documentElement.classList.add("embed")}</script>
 <div id="scroller">
 <header class="bar"><div class="wrap">
  <a class="home" href="#start" aria-label="Zur Startseite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>Start</a>
@@ -501,6 +514,7 @@ body[data-area=tagebuch] .step{color:var(--grau)}
 <main id="main"><div class="wrap lead"><p class="mute">Lädt…</p></div></main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Bereich"></nav>
+<script>if(document.documentElement.classList.contains("embed")){var t=document.getElementById("tabbar"),h=document.querySelector("header.bar");h.after(t);}</script>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"></div>
 <div class="cook" id="cook" hidden role="dialog" aria-modal="true" aria-label="Kochmodus"></div>
 <div class="dlg" id="dlg" hidden></div>

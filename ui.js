@@ -22,7 +22,7 @@ const I={
  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
 const AREAS={
- kochen:{name:'Kochen',tabs:[['rezepte','Rezepte',I.pot],['reste','Reste',I.fridge],['geraete','Geräte',I.oven],['kochmodus','Kochmodus',I.chef]]},
+ kochen:{name:'Kochen',tabs:[['geraete','1 Geräte',I.oven],['reste','2 Reste',I.fridge],['rezepte','3 Rezepte',I.pot],['kochmodus','Kochmodus',I.chef]]},
  planen:{name:'Planen',tabs:[['woche','Woche',I.cal],['einkauf','Einkauf',I.cart],['personen','Personen',I.people]]},
  tagebuch:{name:'Tagebuch',tabs:[['heute','Heute',I.book]]}
 };
@@ -93,7 +93,7 @@ function renderHome(){
  main().innerHTML=`<div class="wrap">
   <div class="hello"><div class="row"><div><h1>${greet()}${me&&me.name!=='Ich'?', '+esc(me.name):''}</h1><p>${WDL[new Date().getDay()]}, ${new Date().getDate()}. ${new Date().toLocaleString('de-DE',{month:'long'})}</p></div><a class="ib" href="#mehr" aria-label="Einstellungen">${I.gear}</a></div></div>
   <div class="tiles">
-   <a class="tile k" href="#kochen"><svg class="deco" viewBox="0 0 150 150" aria-hidden="true"><circle cx="80" cy="70" r="52" fill="rgba(255,255,255,.18)"/><circle cx="80" cy="70" r="36" fill="rgba(255,255,255,.22)"/><circle cx="86" cy="64" r="13" fill="#ffd257"/><rect x="118" y="62" width="40" height="12" rx="6" fill="rgba(255,255,255,.18)"/></svg><div><h2>Kochen</h2><p class="sub">${S.have.length?`${S.have.length} Reste · ${nowOk} Rezepte gehen sofort`:'Sag, was da ist, wir finden das Rezept'}</p></div><span class="go">${I.go}</span></a>
+   <a class="tile k" href="#kochen-geraete"><svg class="deco" viewBox="0 0 150 150" aria-hidden="true"><circle cx="80" cy="70" r="52" fill="rgba(255,255,255,.18)"/><circle cx="80" cy="70" r="36" fill="rgba(255,255,255,.22)"/><circle cx="86" cy="64" r="13" fill="#ffd257"/><rect x="118" y="62" width="40" height="12" rx="6" fill="rgba(255,255,255,.18)"/></svg><div><h2>Kochen</h2><p class="sub">${S.have.length?`${S.have.length} Reste · ${nowOk} Rezepte gehen sofort`:'Sag, was da ist, wir finden das Rezept'}</p></div><span class="go">${I.go}</span></a>
    <a class="tile p" href="#planen"><svg class="deco" viewBox="0 0 150 150" aria-hidden="true">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${30+c*26}" y="${22+r*26}" width="20" height="20" rx="6" fill="rgba(255,255,255,${(r*4+c)%5===2?.55:.18})"/>`).join('')).join('')}</svg><div><h2>Planen</h2><p class="sub">${next?`${SLOTS.find(s=>s[0]===next.slot)[1]} heute: ${esc(next.recipe.name)}`:'Woche auf Knopfdruck, Mealprep, Einkauf'}</p></div><span class="go">${I.go}</span></a>
    <a class="tile t" href="#tagebuch"><svg class="deco" viewBox="0 0 150 150" aria-hidden="true"><circle cx="82" cy="70" r="44" fill="none" stroke="rgba(16,20,10,.13)" stroke-width="16"/><path d="M82 26a44 44 0 0 1 38 66" fill="none" stroke="rgba(16,20,10,.45)" stroke-width="16" stroke-linecap="round"/></svg><div><h2>Tagebuch</h2><p class="sub">${esc(tbLine)}</p></div><span class="go">${I.go}</span></a>
   </div>
@@ -119,11 +119,11 @@ function quickCount(){ const old=S.f; S.f={...old,miss:0,mode:'reste',effort:[],
 
 /* ---------- Kochen: Geräte ---------- */
 function renderGeraete(){
- main().innerHTML=`<div class="wrap"><div class="lead"><h2>Womit kochst du?</h2><p class="mute">Mehrere gehen. Nichts gewählt heißt: alles.</p></div><div class="devs">${DEVICES.map(d=>{
+ main().innerHTML=`<div class="wrap"><div class="lead"><p class="step">Schritt 1 von 3</p><h2>Womit kochst du?</h2><p class="mute">Mehrere gehen. Nichts gewählt heißt: alles.</p></div><div class="devs">${DEVICES.map(d=>{
   const on=!!S.dev[d.id], subs=S.dev[d.id]||[];
   return `<div class="dev${on?' on':''}"><button class="main" data-dev="${d.id}" aria-pressed="${on}"><svg class="ill" viewBox="0 0 80 64" aria-hidden="true">${ILL[d.id]}</svg><span><h3>${d.name}</h3><span class="small mute">${d.hint}</span></span><span class="chk">${ICO.check}</span></button>
    <div class="subs">${d.subs.map(([s,n])=>`<button class="chip" data-dev="${d.id}" data-sub="${s}" aria-pressed="${subs.includes(s)}">${n}</button>`).join('')}<span class="small mute" style="align-self:center">${subs.length?'':'Alle Varianten'}</span></div></div>`;}).join('')}</div>
-  <div class="dice"><a class="btn primary big" href="#kochen-rezepte">Rezepte zeigen</a></div></div>`;
+  <div class="dice"><a class="btn primary big" href="#kochen-reste">Weiter: Reste</a></div></div>`;
  main().onclick=e=>{
   const b=e.target.closest('[data-dev]'); if(!b) return;
   const d=b.dataset.dev, s=b.dataset.sub;
@@ -143,7 +143,7 @@ function renderReste(){
  else groups=CAT.filter(c=>c.loc===S.loc).map(c=>({name:esc(c.name),items:all.filter(i=>i.cat===c.id)})).filter(g=>g.items.length);
  const keepFocus=document.activeElement?.id==='q';
  main().innerHTML=`<div class="tray"><div class="wrap">
-   <div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${S.have.length} Reste${S.sample?' <span class="small mute">(Beispiel)</span>':''}</b><span class="row"><button class="btn ghost sm" data-a="clear"${S.have.length?'':' disabled'}>Alle weg</button><a class="btn primary sm" href="#kochen-rezepte">Rezepte</a></span></div>
+   <div class="row" style="justify-content:space-between;margin-bottom:8px"><b><span class="step">Schritt 2 von 3</span>${S.have.length} Reste${S.sample?' <span class="small mute">(Beispiel)</span>':''}</b><span class="row"><button class="btn ghost sm" data-a="clear"${S.have.length?'':' disabled'}>Alle weg</button><a class="btn primary sm" href="#kochen-rezepte">Weiter: Rezepte</a></span></div>
    <div class="scrollx">${S.have.length?S.have.map(id=>`<button class="chip" data-rm="${esc(id)}" aria-label="${esc(ingName(id))} entfernen">${esc(ingName(id))}${ICO.x}</button>`).join(''):'<span class="small mute">Tipp unten an, was weg muss.</span>'}</div>
   </div></div>
   <div class="wrap">
@@ -151,6 +151,7 @@ function renderReste(){
    ${q?'':`<div class="seg locs" role="tablist">${LOCS.map(([id,n])=>{ const c=S.have.filter(h=>catById[ING[h]?.cat]?.loc===id).length; return `<button data-loc="${id}" aria-pressed="${S.loc===id}">${n}${c?` · ${c}`:''}</button>`; }).join('')}</div>`}
    ${q||S.loc==='vorrat'||S.loc==='gewuerze'?`<div class="row" style="margin-top:12px"><button class="chip" data-a="basic" aria-pressed="${basicMode}">Basisvorrat bearbeiten</button><span class="small mute">${basicMode?'Tipp an, was immer im Haus ist.':`${S.basics.length} Sachen gelten als immer da.`}</span></div>`:''}
    ${groups.map(g=>`<div class="cat"><h4>${g.name}</h4><div class="chips">${g.items.map(i=>{ const isB=B.has(i.id); return basicMode?`<button class="chip${isB?' basic':''}" data-basic="${esc(i.id)}" aria-pressed="${isB}">${esc(i.name)}</button>`:`<button class="chip${isB?' basic':''}" data-ing="${esc(i.id)}" aria-pressed="${H.has(i.id)}">${esc(i.name)}</button>`; }).join('')}</div></div>`).join('')}
+   ${basicMode?'':'<div class="dice"><a class="btn primary big" href="#kochen-rezepte">Weiter: Rezepte</a></div>'}
   </div>`;
  if(keepFocus){ const el=$('#q'); el.focus(); el.setSelectionRange(el.value.length,el.value.length); }
  $('#q').oninput=e=>{ ingQ=e.target.value; renderReste(); };

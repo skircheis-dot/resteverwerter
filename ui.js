@@ -292,7 +292,7 @@ function drawDetail(el,r,o){
   if(d==='close') return closeSheet();
   if(d==='minus'||d==='plus'){ const v=defServ(r)+(d==='plus'?1:-1); if(v<1||v>24) return; if(SOV) SOV=v; else S.serv[r.id]=v; save(); return drawDetail(el,r,o); }
   if(d==='list'){ const before=JSON.stringify(S.list), its=missingItems(r,defServ(r)); its.forEach(addItem); save(); drawDetail(el,r,o); toast(`${its.length} auf der Einkaufsliste`,'Rückgängig',()=>{ S.list=JSON.parse(before); save(); render(); }); }
-  if(d==='cook'){ S.cook={rid:r.id,mk:mkey(m),step:0,serv:defServ(r),eat:EOV}; save(); openCook(); }
+  if(d==='cook'){ const start=()=>{ S.cook={rid:r.id,mk:mkey(m),step:0,serv:defServ(r),eat:EOV}; save(); openCook(); }; const its=missingItems(r,defServ(r)); its.length?shopStep(r,its,start):start(); }
   if(d==='plan') planDialog(r);
   if(d==='share') shareDialog('recipe',{rid:r.id,serv:defServ(r),dev:mkey(m)});
  };
@@ -597,6 +597,24 @@ window.RV={
  addToList(o){ addItem(o); save(); }
 };
 
+
+
+/* ---------- Kochen: Einkaufen vor dem Kochen ---------- */
+function shopStep(r,its,start){
+ const got=new Set();
+ const fmtQ=x=>{ if(x.qty==null||/prise/i.test(x.unit)) return ''; const q=/stk|stück/i.test(x.unit)?Math.ceil(x.qty):+x.qty.toFixed(x.qty<10?1:0); return `${q.toLocaleString('de-DE')} ${x.unit||''}`.trim(); };
+ const draw=()=>dialog(`<p class="step">Vor dem Kochen</p><h3>Einkaufen für ${esc(r.name)}</h3><p class="mute small" style="margin:6px 0 12px">Das fehlt laut deinen Resten. Tipp an, was du doch da hast.</p>
+  <div class="shopchk">${its.map((x,i)=>`<button class="chip" data-gi="${i}" aria-pressed="${got.has(i)}">${got.has(i)?ICO.check:''}${esc(x.name)}${fmtQ(x)?` <small class="mute">${esc(fmtQ(x))}</small>`:''}</button>`).join('')}</div>
+  <div class="ofoot" style="margin-top:16px">${got.size<its.length?`<button class="btn primary big" data-s="list">${I.cart}${its.length-got.size} auf die Einkaufsliste</button><button class="btn ghost" data-s="cook">Trotzdem kochen</button>`:`<button class="btn primary big" data-s="cook">${I.play}Alles da, los geht's</button>`}<button class="btn ghost" data-close>Abbrechen</button></div>`,e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.gi!=null){ const i=+b.dataset.gi; got.has(i)?got.delete(i):got.add(i); return draw(); }
+  const s=b.dataset.s; if(!s) return;
+  for(const i of got){ const id=its[i].id; if(id&&!S.have.includes(id)){ S.have.push(id); S.sample=false; } }
+  if(s==='list'){ const n=its.filter((_,i)=>!got.has(i)); n.forEach(addItem); save(); closeDlg(); closeSheet(true); toast(`${n.length} auf der Einkaufsliste`); go('planen-einkauf'); }
+  if(s==='cook'){ save(); closeDlg(); start(); }
+ });
+ draw();
+}
 
 /* ---------- Alles löschen ---------- */
 function wipeAll(){

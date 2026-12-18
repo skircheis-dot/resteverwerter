@@ -683,5 +683,5 @@ function renderOnb(){
  if(S.onb&&!location.hash.startsWith('#import')) openOnboarding();
  if(S.cook&&RBY[S.cook.rid]&&location.hash==='#kochen-kochmodus') openCook();
 })();
-if('serviceWorker' in navigator&&location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+if('serviceWorker' in navigator&&location.protocol==='https:'){ const had=!!navigator.serviceWorker.controller; let done=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had&&!done){ done=true; location.reload(); } }); navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}); }
 window.addEventListener('resize',()=>{ if(area==='kochen'&&tab==='rezepte'){ clearTimeout(window.__rz); window.__rz=setTimeout(render,200); } });

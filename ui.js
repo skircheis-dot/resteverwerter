@@ -573,15 +573,16 @@ function renderMehr(){
    <div class="pcard"><h3>Einrichtung</h3><p class="small mute" style="margin:6px 0 12px">Vorhaben, Ernährung, Mitesser und Geräte nochmal Schritt für Schritt durchgehen.</p><button class="btn ghost" data-x="onb" style="background:var(--bg)">Neu einrichten</button></div>
    <div class="pcard"><h3>Auf ein anderes Gerät</h3><p class="small mute" style="margin:6px 0 12px">Ohne Cloud: Code erzeugen, auf dem anderen Gerät einfügen. Überträgt Profile, Reste, Pläne und Einkaufsliste.</p><button class="btn" data-x="exp">${I.share}Alles übertragen</button></div>
    <div class="pcard"><h3>Code einfügen</h3><p class="small mute" style="margin:6px 0 12px">Rezept, Woche oder alles von einem anderen Gerät übernehmen.</p><label class="field"><textarea id="impTxt" placeholder="RV1.…"></textarea></label><div class="row" style="margin-top:10px"><button class="btn primary" data-x="imp">Übernehmen</button></div></div>
-   <div class="pcard"><h3>Zurücksetzen</h3><p class="small mute" style="margin:6px 0 12px">Löscht alles auf diesem Gerät: Profile, Pläne, Listen.</p><button class="btn ghost" data-x="reset" style="background:var(--bg)">Alles löschen</button></div>
   </div>
-  <p class="small mute" style="margin-top:24px">${RECIPES.length} Rezepte · ${Object.keys(ING).length} Zutaten · alles bleibt auf diesem Gerät.</p></div>`;
+  <p class="small mute" style="margin-top:24px">${RECIPES.length} Rezepte · ${Object.keys(ING).length} Zutaten · alles bleibt auf diesem Gerät.</p>
+  <div class="danger"><h3>Alle Daten löschen</h3><p class="small">Profile, Reste, Wochenpläne, Einkaufsliste und das komplette Tagebuch auf diesem Gerät. Weg ist weg.</p><button class="btn" data-x="reset">Alle Daten löschen</button></div></div>`;
  main().onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.me){ S.me=b.dataset.me; save(); renderMehr(); }
   if(b.dataset.x==='onb') openOnboarding();
   if(b.dataset.x==='exp') shareDialog('all');
   if(b.dataset.x==='imp'){ const v=$('#impTxt').value.trim(); if(v) doImport(v); }
-  if(b.dataset.x==='reset') dialog('<h3>Wirklich alles löschen?</h3><p class="mute">Das lässt sich nicht rückgängig machen.</p><div class="row"><button class="btn" data-ok="1">Ja, löschen</button><button class="btn ghost" data-close>Abbrechen</button></div>',ev=>{ if(ev.target.closest('[data-ok]')){ try{ localStorage.removeItem(KEY); }catch(_){} location.hash='#start'; location.reload(); } });
+  if(b.dataset.x==='reset') dialog('<h3>Wirklich alle Daten löschen?</h3><p class="mute">Profile, Reste, Pläne, Einkaufsliste und Tagebuch werden auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</p><label class="field" style="margin:14px 0">Zum Bestätigen LÖSCHEN eintippen<input id="wipeIn" autocomplete="off" autocapitalize="characters"></label><div class="row"><button class="btn wipe" data-ok="1" disabled>Endgültig löschen</button><button class="btn ghost" data-close>Abbrechen</button></div>',ev=>{ if(ev.target.closest('[data-ok]')) wipeAll(); });
+  if(b.dataset.x==='reset') $('#wipeIn').oninput=e=>{ $('#dlg [data-ok]').disabled=e.target.value.trim().toUpperCase()!=='LÖSCHEN'; };
  };
 }
 
@@ -595,6 +596,14 @@ window.RV={
  addToList(o){ addItem(o); save(); }
 };
 
+
+/* ---------- Alles löschen ---------- */
+function wipeAll(){
+ // nur unsere Schlüssel: der Promillerechner liegt auf derselben Domain und bleibt unangetastet
+ try{ for(const k of Object.keys(localStorage)) if(k===KEY||k.startsWith('rv-')||k.startsWith('rv1')) localStorage.removeItem(k); sessionStorage.clear(); }catch(_){}
+ Storage.prototype.setItem=function(){}; // verhindert, dass pagehide-Speichern die Daten zurückschreibt
+ location.hash='#start'; location.reload();
+}
 
 /* ---------- Erster Start: Einrichtung ---------- */
 const GOALS=[['reste','Reste verwerten','Was weg muss, wird Essen','k'],['lecker','Einfach lecker kochen','Kalorien egal, Hauptsache gut','k'],['neu','Neues ausprobieren','Weltküche und Sterneküche','k'],['planen','Woche planen','Plan und Einkaufsliste','p'],['mealprep','Mealprep','Einmal vorkochen, Tage essen','p'],['abnehmen','Abnehmen','Kalorien im Blick, Tagebuch','t'],['fit','Fit & Muskelaufbau','Mehr Eiweiß, Sport im Blick','t']];

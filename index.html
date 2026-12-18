@@ -338,6 +338,11 @@ body[data-area=home] main{padding-bottom:calc(24px + var(--safe-b))}
 body[data-area=tagebuch] .toast button{color:inherit;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* Alle Daten löschen */
+.danger{margin-top:28px;padding:20px;border-radius:var(--r);background:color-mix(in srgb,var(--bad) 12%,transparent);box-shadow:inset 0 0 0 2px var(--bad)}
+.danger h3{color:var(--bad)}.danger p{margin:6px 0 14px}
+.danger .btn,.btn.wipe{background:var(--bad);color:#fff;width:100%}
+.btn.wipe[disabled]{opacity:.35}
 /* Einrichtung beim ersten Start */
 .onb{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;justify-content:center}
 .onb[hidden]{display:none}

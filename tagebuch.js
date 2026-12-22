@@ -40,17 +40,18 @@ const BODY = [ // Waagen-/Körperwerte
 ];
 const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
 const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-const I = (d,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+const I = (d,extra='')=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
 const ICON = {
  heute:I('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'),
  woche:I('<path d="M4 20V10M9.3 20V5M14.6 20v-7M20 20V8"/>'),
  verlauf:I('<path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/>'),
  ziele:I('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>'),
  scan:I('<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/>'),
- plus:I('<path d="M12 5v14M5 12h14"/>','stroke-width="2.6"'),
- x:I('<path d="M6 6l12 12M18 6 6 18"/>','stroke-width="2.4"'),
- left:I('<path d="m15 6-6 6 6 6"/>','stroke-width="2.4"'),
- right:I('<path d="m9 6 6 6-6 6"/>','stroke-width="2.4"'),
+ plus:I('<path d="M12 5v14M5 12h14"/>'),
+ minus:I('<path d="M5 12h14"/>'),
+ x:I('<path d="M6 6l12 12M18 6 6 18"/>'),
+ left:I('<path d="m15 6-6 6 6 6"/>'),
+ right:I('<path d="m9 6 6 6-6 6"/>'),
  drop:I('<path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5Z"/>'),
  fire:I('<path d="M12 21c4 0 7-2.7 7-6.6 0-3.8-3-6.2-4.4-9.4-.7 2.3-2 3.6-3.4 4.4C10.5 7 10 5 10.6 3 7.2 5 5 8.6 5 13c0 4.6 3 8 7 8Z"/>'),
  scale:I('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0L13 12"/>'),
@@ -149,86 +150,94 @@ function css(){
  if(document.getElementById('tb-style')) return;
  const s=document.createElement('style'); s.id='tb-style';
  s.textContent=`
-.tb{--a:var(--accent,#9ad21f);--ai:var(--accent-ink,#1d2a05);--tbc:var(--card,#fff);--tbl:var(--line,#e8e2d4);--tbm:var(--mute,#6d6257);--tbs:var(--soft,#f6f3ea);--over:light-dark(#d9480f,#ff8a5c);
- font-family:var(--fb,inherit);display:grid;gap:14px;padding-bottom:16px}
-.tb h2,.tb h3,.tb-modal h3{font-family:var(--fh,inherit)}
-.tb-card{background:var(--tbc);border:1px solid var(--tbl);border-radius:20px;padding:16px}
+.tb{--a:var(--akzent);--tbs:var(--feld);--over:var(--rot);display:grid;gap:14px}
+.tb>*,.tb-grid2>*{min-width:0}
+.tb h3{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.tb-card{padding:22px 0 0;border-top:1px solid var(--linie)}
+.tb-grid2{display:grid;gap:22px}
+.tb-grid2>.tb-card:first-child{border-top:0;padding-top:4px}
 .tb-row{display:flex;align-items:center;gap:10px}
-.tb-sp{flex:1}
-.tb-mute{color:var(--tbm)}.tb-small{font-size:13px}
-.tb-ib{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--tbl);background:var(--tbc);cursor:pointer;flex:none}
-.tb-ib svg{width:20px;height:20px}
-.tb-ib.acc{background:var(--a);color:var(--ai);border-color:transparent}
-.tb-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--tbl);background:var(--tbc);font-weight:700;cursor:pointer}
-.tb-btn svg{width:18px;height:18px}
-.tb-btn.pri{background:var(--a);color:var(--ai);border-color:transparent}
-.tb-btn.sm{min-height:36px;padding:0 12px;font-size:14px;white-space:nowrap}
+.tb-sp{flex:1;min-width:0}
+.tb-mute{color:var(--grau)}.tb-small{font-size:14px;line-height:1.4}
+.tb-ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--text) 7%,transparent)}
+.tb-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin:0;padding:10px 16px;border-radius:var(--r);background:var(--feld);color:var(--text);font-size:16px;font-weight:600;cursor:pointer}
+.tb-btn .ico{width:20px;height:20px}
+.tb-btn.pri{min-height:52px;background:var(--tinte);color:var(--auf-tinte)}
+.tb-btn.sm{min-height:44px;padding:8px 14px;font-size:15px;white-space:nowrap}
 .tb-btn.full{width:100%}
+:is(.tb-ib,.tb-btn,.tb-chip):active{filter:brightness(.92)}
 .tb-chips{display:flex;flex-wrap:wrap;gap:8px}
-.tb-chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--tbl);background:var(--tbc);font-weight:600;cursor:pointer;font-size:14px}
-.tb-chip[aria-pressed=true]{background:var(--ink,#1d1712);color:var(--bg,#fff);border-color:transparent}
-.tb-date{display:flex;align-items:center;gap:8px}
-.tb-date b{font-family:var(--fh,inherit);font-size:22px;flex:1;text-align:center}
+.tb-chip{min-width:52px;min-height:44px;padding:8px 16px;border-radius:22px;background:var(--feld);font-size:15px;font-weight:500}
+.tb-chip[aria-pressed=true]{background:var(--tinte);color:var(--auf-tinte)}
+.tb-date{display:flex;align-items:center;gap:8px;padding-top:8px}
+.tb-date b{flex:1;text-align:center;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .tb-hero{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
-.tb-hero .tb-big{font-size:22px;font-weight:800;display:block;line-height:1.1}
-.tb-ring{width:150px;height:150px;position:relative}
+.tb-hero .tb-big{display:block;font:700 26px/1.25 var(--zahl);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tb-ring{position:relative;width:168px;height:168px}
 .tb-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .tb-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.tb-ring b{font-family:var(--fh,inherit);font-size:32px;line-height:1}
-.tb-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.tb-bar{height:8px;border-radius:99px;background:var(--tbs);overflow:hidden;margin:6px 0 2px}
-.tb-bar i{display:block;height:100%;border-radius:99px}
-.tb-meal h3{font-size:18px}
-.tb-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--tbl)}
-.tb-item:first-of-type{border-top:0}
-.tb-item button.tb-it{flex:1;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
-.tb-item b{display:block;font-weight:700}
-.tb-del{background:none;border:0;color:var(--tbm);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none}
-.tb-del svg{width:16px;height:16px}
-.tb-plan{border:2px dashed var(--a)}
-.tb-glass{width:34px;height:42px;border-radius:6px 6px 10px 10px;border:2px solid var(--tbl);background:none;cursor:pointer;position:relative;overflow:hidden;padding:0}
-.tb-glass.on{border-color:light-dark(#257de0,#338ced)}
-.tb-glass.on::after{content:"";position:absolute;inset:30% 0 0;background:light-dark(#9dc8f7,#1757ac)}
-.tb-grid2{display:grid;gap:14px}
-@media (min-width:900px){.tb-grid2{grid-template-columns:1fr 1fr;align-items:start}.tb-span{grid-column:1/-1}}
-.tb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.tb-stat{background:var(--tbs);border-radius:16px;padding:12px}
-.tb-stat b{display:block;font-size:22px;font-family:var(--fh,inherit)}
-.tb-chart{position:relative;margin-top:10px}
+.tb-ring b{font:700 40px/1 var(--zahl);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tb-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.tb-macros b{font-weight:600}
+.tb-bar{height:6px;margin:6px 0 4px;border-radius:3px;background:var(--feld);overflow:hidden}
+.tb-bar i{display:block;height:100%;border-radius:3px}
+.tb-item{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 0}
+.tb-item+.tb-item{border-top:1px solid var(--linie)}
+.tb-item .tb-it{flex:1;min-height:44px;text-align:left}
+.tb-item b{display:block;font-weight:600;line-height:1.3}
+.tb-del{width:44px;height:44px;margin-right:-10px;flex:none;display:grid;place-items:center;color:var(--grau)}
+.tb-del .ico{width:18px;height:18px}
+.tb-grid2>.tb-plan{padding:16px;border:0;border-radius:var(--r);background:var(--akzent-weich)}
+.tb-plan .tb-btn:not(.pri){background:var(--hg)}
+.tb-glass{position:relative;width:44px;height:48px;border:2px solid var(--rand);border-radius:8px 8px 13px 13px;overflow:hidden}
+.tb-glass.on{border-color:#1b7ab4}
+.tb-glass.on::after{content:"";position:absolute;inset:30% 0 0;background:rgba(28,128,190,.45)}
+.tb-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 0}
+.tb-stat{padding:0 10px 0 14px;border-left:1px solid var(--linie)}
+.tb-stat:nth-child(odd){padding-left:0;border-left:0}
+.tb-stat b{display:block;font:700 26px/1.25 var(--zahl);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tb-stat.hi b{color:var(--akzent-text)}
+.tb-chart{position:relative;margin-top:12px}
 .tb-chart svg{display:block;width:100%;height:auto;overflow:visible}
-.tb-chart text{font-size:11px;fill:var(--tbm);font-family:var(--fb,inherit)}
-.tb-tip{position:absolute;pointer-events:none;background:var(--ink,#1d1712);color:var(--bg,#fff);padding:6px 10px;border-radius:10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-110%);z-index:2}
-.tb-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:6px}
-.tb-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.tb-table{width:100%;border-collapse:collapse;font-size:14px}
-.tb-table th,.tb-table td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--tbl);white-space:nowrap}
-.tb-table th:first-child,.tb-table td:first-child{text-align:left}
+.tb-chart text{font-size:21px;fill:var(--grau)}
+@media (max-width:699px){.tb-chart text[text-anchor=middle]{transform:translateY(8px)}.tb-chart+.tb-legend{margin-top:14px}}
+.tb-tip{position:absolute;z-index:2;padding:6px 10px;border-radius:10px;background:var(--tinte);color:var(--auf-tinte);font-size:13px;white-space:nowrap;pointer-events:none;transform:translate(-50%,-110%)}
+.tb-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--grau)}
+.tb-legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;vertical-align:-1px}
+.tb-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tb-table th,.tb-table td{padding:8px;border-bottom:1px solid var(--linie);text-align:right;white-space:nowrap}
+.tb-table th{font-weight:500;color:var(--grau)}
+.tb-table th:first-child,.tb-table td:first-child{padding-left:0;text-align:left}
 .tb-scroll{overflow-x:auto}
-.tb-field{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--tbm)}
-.tb-field input,.tb-field select,.tb-in{box-sizing:border-box;min-width:0;font:inherit;font-size:16px;color:var(--ink,#1d1712);min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--tbl);background:var(--tbc);width:100%}
-.tb-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.tb-wday{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--tbl);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.tb-field{display:grid;gap:6px;margin:0}
+.tb-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;align-items:end}
+.tb-wday{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;padding:8px 0;text-align:left}
+.tb-wday+.tb-wday{border-top:1px solid var(--linie)}
+.tb-wday b{font-weight:600}
 .tb-home{display:flex;align-items:center;gap:14px}
 .tb-home .tb-ring{width:64px;height:64px}
-.tb-home .tb-ring b{font-size:14px}
-.tb-modal{position:fixed;inset:0;z-index:80;background:rgba(15,12,8,.5);display:flex;align-items:flex-end;justify-content:center}
-.tb-panel{background:var(--bg,#fff);color:var(--ink,#1d1712);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;font-family:var(--fb,inherit)}
-@media (min-width:700px){.tb-modal{align-items:center}.tb-panel{border-radius:24px}}
-.tb-res{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 4px;border:0;border-top:1px solid var(--tbl);background:none;cursor:pointer;color:inherit;font:inherit}
-.tb-res img{width:40px;height:40px;object-fit:cover;border-radius:8px;flex:none;background:var(--tbs)}
-.tb-res b{display:block}
-.tb-sec{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--tbm);font-weight:800;margin-top:6px}
-.tb-video{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
-.tb-video video{width:100%;height:100%;object-fit:cover;display:block}
-.tb-video .tb-frame{position:absolute;left:12%;right:12%;top:32%;bottom:32%;border:3px solid var(--a);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
-.tb-video .tb-line{position:absolute;left:14%;right:14%;top:50%;height:2px;background:#ff4d3a;animation:tbscan 1.6s ease-in-out infinite alternate}
+.tb-home .tb-ring b{font-size:15px;letter-spacing:0}
+.tb-panel{gap:16px;align-content:start}
+.tb-panel h3{font-size:22px}
+.tb-res{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 0;text-align:left}
+.tb-res+.tb-res{border-top:1px solid var(--linie)}
+.tb-res img{width:40px;height:40px;flex:none;object-fit:cover;border-radius:12px;background:var(--feld)}
+.tb-res b{display:block;font-weight:600;line-height:1.3}
+.tb-res .ico{width:18px;height:18px;color:var(--grau)}
+.tb-sec{margin-top:6px;font-size:14px;font-weight:500;color:var(--grau)}
+.tb-video{position:relative;aspect-ratio:4/3;border-radius:var(--r);background:#000;overflow:hidden}
+.tb-video video{display:block;width:100%;height:100%;object-fit:cover}
+.tb-video .tb-frame{position:absolute;inset:32% 12%;border:3px solid var(--akzent);border-radius:var(--r);box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.tb-video .tb-line{position:absolute;left:14%;right:14%;top:50%;height:2px;background:var(--akzent);animation:tbscan 1.6s ease-in-out infinite alternate}
 @keyframes tbscan{from{transform:translateY(-30px)}to{transform:translateY(30px)}}
-.tb-nut{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
-.tb-nut div{background:var(--tbs);border-radius:12px;padding:8px 4px}
-.tb-nut b{display:block;font-size:18px}
-.tb-note{font-size:12px;color:var(--tbm)}
-.tb-note a{color:inherit}
-.tb-warn{background:light-dark(#fff1e6,#3a2416);border-radius:14px;padding:10px 12px;font-size:14px}
+.tb-nut{display:grid;grid-template-columns:repeat(4,1fr)}
+.tb-nut div{padding-left:12px;border-left:1px solid var(--linie)}
+.tb-nut div:first-child{padding-left:0;border-left:0}
+.tb-nut b{display:block;font:700 22px/1.25 var(--zahl);font-variant-numeric:tabular-nums}
+.tb-note{font-size:13px;line-height:1.45;color:var(--grau)}
+.tb-warn{padding:14px 16px;border-radius:var(--r);background:var(--warn-bg);color:var(--warn-text);font-size:15px}
+@media (min-width:700px){.tb-chart text{font-size:14px}.tb-stats{grid-template-columns:repeat(4,1fr)}.tb-stat:nth-child(odd):not(:first-child){padding-left:14px;border-left:1px solid var(--linie)}}
+@media (min-width:900px){.tb-grid2{grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}.tb-span{grid-column:1/-1}.tb-hero{max-width:620px;margin:0 auto}.tb-grid2>.tb-card:first-child:not(.tb-span){padding-top:22px;border-top:1px solid var(--linie)}.tb-span .tb-chart{max-width:760px}}
 `;
  document.head.appendChild(s);
 }
@@ -249,7 +258,7 @@ function chart(o){
  const n=o.labels.length, x=i=>L+(n<=1?iw/2:(o.kind==='bar'?(i+.5)*iw/n:i*iw/(n-1))), y=v=>T+ih-(v-lo)/(hi-lo)*ih;
  o._g={L,T,iw,ih,W,H,n,x,y};
  let g='';
- for(let v=lo; v<=hi+1e-9; v+=step) g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--tbl)" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmtAxis(v)}</text>`;
+ for(let v=lo; v<=hi+1e-9; v+=step) g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linie)" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmtAxis(v)}</text>`;
  const every=Math.ceil(n/(o.maxTicks||8));
  o.labels.forEach((l,i)=>{ if(i%every===0||i===n-1&&(n-1)%every>=every/2) g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${esc(l)}</text>`; });
  if(o.kind==='bar'){
@@ -259,14 +268,14 @@ function chart(o){
  }
  if(Array.isArray(o.ref)){ // Ziel je Tag als Stufenlinie
   let d=''; o.ref.forEach((v,i)=>{ if(v==null) return; const bw=iw/n; d+=`${d&&o.ref[i-1]!=null?'L':'M'}${x(i)-bw/2},${y(v)}h${bw}`; });
-  g+=`<path d="${d}" stroke="var(--ink,#1d1712)" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity=".55"/>`;
- } else if(o.ref){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(o.ref.val)}" y2="${y(o.ref.val)}" stroke="var(--ink,#1d1712)" stroke-width="2" stroke-dasharray="4 4" opacity=".55"/><text x="${W-R}" y="${y(o.ref.val)-6}" text-anchor="end" style="fill:var(--ink,#1d1712)">${esc(o.ref.label)}</text>`; }
+  g+=`<path d="${d}" stroke="var(--text)" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity=".55"/>`;
+ } else if(o.ref){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(o.ref.val)}" y2="${y(o.ref.val)}" stroke="var(--text)" stroke-width="2" stroke-dasharray="4 4" opacity=".55"/><text x="${W-R}" y="${y(o.ref.val)-6}" text-anchor="end" style="fill:var(--text)">${esc(o.ref.label)}</text>`; }
  if(o.kind==='line') for(const s of o.series){
   let d='', pts='';
-  s.vals.forEach((v,i)=>{ if(v==null) return; d+=(d?'L':'M')+x(i)+','+y(v); pts+=`<circle cx="${x(i)}" cy="${y(v)}" r="${n>40?2.5:4}" fill="${s.color}" stroke="var(--tbc)" stroke-width="2"/>`; });
+  s.vals.forEach((v,i)=>{ if(v==null) return; d+=(d?'L':'M')+x(i)+','+y(v); pts+=`<circle cx="${x(i)}" cy="${y(v)}" r="${n>40?2.5:4}" fill="${s.color}" stroke="var(--hg)" stroke-width="2"/>`; });
   g+=`<path d="${d}" stroke="${s.color}" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>${pts}`;
  }
- g+=`<line class="tb-cross" x1="0" x2="0" y1="${T}" y2="${T+ih}" stroke="var(--tbm)" stroke-width="1" opacity="0"/>`;
+ g+=`<line class="tb-cross" x1="0" x2="0" y1="${T}" y2="${T+ih}" stroke="var(--grau)" stroke-width="1" opacity="0"/>`;
  const leg=o.series.length>1?`<div class="tb-legend">${o.series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}${o.ref&&Array.isArray(o.ref)?'<span>- - Ziel</span>':''}</div>`:'';
  return `<div class="tb-chart" data-chart="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title||'Diagramm')}">${g}</svg><div class="tb-tip" hidden></div></div>${leg}`;
 }
@@ -312,7 +321,7 @@ function vHeute(el){
  </div>`;
  // Wochenplan-Übernahme
  const planned=planFor(k).filter(x=>!d.taken.includes(x.slot+':'+x.rid));
- if(planned.length) h+=`<div class="tb-card tb-plan tb-span"><div class="tb-row"><h3 style="font-size:18px">Aus deinem Wochenplan</h3><span class="tb-sp"></span>${planned.length>1?`<button class="tb-btn sm pri" data-takeall="1">Alle übernehmen</button>`:''}</div>
+ if(planned.length) h+=`<div class="tb-card tb-plan tb-span"><div class="tb-row"><h3>Aus deinem Wochenplan</h3><span class="tb-sp"></span>${planned.length>1?`<button class="tb-btn sm pri" data-takeall="1">Alle übernehmen</button>`:''}</div>
   ${planned.map(x=>`<div class="tb-item"><span class="tb-it" style="flex:1"><b>${esc(x.recipe.name)}</b><span class="tb-small tb-mute">${esc(mealName(x.meal))} · 1 Portion${x.recipe.nutrition?.kcal?` · ${fmt(x.recipe.nutrition.kcal)} kcal`:''}</span></span><button class="tb-btn sm" data-take="${esc(x.slot+':'+x.rid)}">Gegessen</button></div>`).join('')}</div>`;
  // Mahlzeiten
  for(const [m,mn] of MEALS){
@@ -323,16 +332,16 @@ function vHeute(el){
   </div>`;
  }
  // Aktivitäten
- h+=`<div class="tb-card"><div class="tb-row"><div class="tb-sp"><h3 style="font-size:18px">Aktivitäten</h3><span class="tb-small tb-mute">${fmt(s.act)} kcal${pl.addAct?' werden deinem Ziel gutgeschrieben':' (nicht aufs Ziel angerechnet)'}</span></div><button class="tb-ib acc" data-act="1" aria-label="Aktivität hinzufügen">${ICON.plus}</button></div>
+ h+=`<div class="tb-card"><div class="tb-row"><div class="tb-sp"><h3>Aktivitäten</h3><span class="tb-small tb-mute">${fmt(s.act)} kcal${pl.addAct?' werden deinem Ziel gutgeschrieben':' (nicht aufs Ziel angerechnet)'}</span></div><button class="tb-ib acc" data-act="1" aria-label="Aktivität hinzufügen">${ICON.plus}</button></div>
   ${d.act.map(a=>`<div class="tb-item"><span style="flex:1"><b>${esc(a.name)}</b><span class="tb-small tb-mute">${a.min?a.min+' Min':''}${a.steps?fmt(a.steps)+' Schritte':''}</span></span><span style="font-weight:700">${fmt(a.kcal)}</span><button class="tb-del" data-delact="${a.id}" aria-label="${esc(a.name)} löschen">${ICON.x}</button></div>`).join('')}</div>`;
  // Wasser + Gewicht
  if(pl.waterOn){
   const gl=Math.max(8,Math.ceil(t.water/250)), on=Math.round((d.water||0)/250);
-  h+=`<div class="tb-card"><div class="tb-row"><div class="tb-sp"><h3 style="font-size:18px">Wasser</h3><span class="tb-small tb-mute">${fmt1((d.water||0)/1000)} von ${fmt1(t.water/1000)} l</span></div><button class="tb-ib" data-water="-250" aria-label="Glas weniger">−</button><button class="tb-ib acc" data-water="250" aria-label="Glas mehr">${ICON.plus}</button></div>
+  h+=`<div class="tb-card"><div class="tb-row"><div class="tb-sp"><h3>Wasser</h3><span class="tb-small tb-mute">${fmt1((d.water||0)/1000)} von ${fmt1(t.water/1000)} l</span></div><button class="tb-ib" data-water="-250" aria-label="Glas weniger">${ICON.minus}</button><button class="tb-ib acc" data-water="250" aria-label="Glas mehr">${ICON.plus}</button></div>
   <div class="tb-chips" style="margin-top:10px">${Array.from({length:Math.min(gl,Math.max(gl,on+1))},(_,i)=>`<button class="tb-glass${i<on?' on':''}" data-glass="${i}" aria-label="${i+1} Gläser"></button>`).join('')}</div></div>`;
  }
  const bw=P().body.find(b=>b.date===k);
- h+=`<div class="tb-card"><div class="tb-row"><div class="tb-sp"><h3 style="font-size:18px">Körper</h3><span class="tb-small tb-mute">${bw?.w?`${fmt1(bw.w)} kg gewogen`:weightAt(k)?`zuletzt ${fmt1(weightAt(k))} kg`:'Noch kein Gewicht'}${bw?.fat?` · ${fmt1(bw.fat)} % Fett`:''}</span></div><button class="tb-btn sm" data-body="${k}">${ICON.scale}${bw?'Ändern':'Wiegen'}</button></div></div>`;
+ h+=`<div class="tb-card"><div class="tb-row"><div class="tb-sp"><h3>Körper</h3><span class="tb-small tb-mute">${bw?.w?`${fmt1(bw.w)} kg gewogen`:weightAt(k)?`zuletzt ${fmt1(weightAt(k))} kg`:'Noch kein Gewicht'}${bw?.fat?` · ${fmt1(bw.fat)} % Fett`:''}</span></div><button class="tb-btn sm" data-body="${k}">${ICON.scale}${bw?'Ändern':'Wiegen'}</button></div></div>`;
  h+=`</div>`;
  el.innerHTML=`<div class="tb">${h}</div>`;
 }
@@ -355,7 +364,7 @@ function vWoche(el){
  const d0=dparse(mon), d6=dparse(ks[6]);
  const wv=P().body.filter(m=>m.date>=ks[0]&&m.date<=ks[6]&&m.w!=null).sort((a,b)=>a.date<b.date?-1:1).map(m=>m.w);
  let h=`<div class="tb-date"><button class="tb-ib" data-wk="-7" aria-label="Woche zurück">${ICON.left}</button><b>${d0.getDate()}. ${MON[d0.getMonth()]} – ${d6.getDate()}. ${MON[d6.getMonth()]}</b><button class="tb-ib" data-wk="7" aria-label="Woche vor">${ICON.right}</button></div>
- <div class="tb-grid2"><div class="tb-card tb-span"><h3 style="font-size:18px">Kalorien pro Tag</h3><span class="tb-small tb-mute">Gestrichelt: dein Tagesziel inkl. Sport</span>
+ <div class="tb-grid2"><div class="tb-card tb-span"><h3>Kalorien pro Tag</h3><span class="tb-small tb-mute">Gestrichelt: dein Tagesziel inkl. Sport</span>
  ${chart({kind:'bar',title:'Kalorien pro Tag dieser Woche',labels:ks.map(k=>WD[dparse(k).getDay()]),full:ks.map(dayLabel),series:[{name:'Gegessen',color:'var(--a)',vals:S.map(x=>x.s.n?x.s.kcal:null)}],ref:S.map(x=>x.b),unit:'kcal',barColor:(i,v)=>v>S[i].b*1.05?'var(--over)':'var(--a)',empty:'Diese Woche ist noch nichts eingetragen.'})}
  <div class="tb-legend"><span><i style="background:var(--a)"></i>im Rahmen</span><span><i style="background:var(--over)"></i>über dem Ziel</span><span>- - Ziel</span></div></div>
  <div class="tb-card tb-span"><div class="tb-stats">
@@ -364,7 +373,7 @@ function vWoche(el){
   <div class="tb-stat"><b>${fmt(S.reduce((a,x)=>a+x.s.act,0))}</b><span class="tb-small tb-mute">kcal durch Sport</span></div>
   <div class="tb-stat"><b>${wv.length>1?(wv[wv.length-1]-wv[0]>0?'+':'')+fmt1(wv[wv.length-1]-wv[0]):wv.length?fmt1(wv[0]):'–'}</b><span class="tb-small tb-mute">${wv.length>1?'kg Veränderung':'kg Gewicht'}</span></div>
  </div>
- <h3 style="font-size:16px;margin-top:16px">Ø Makros</h3>
+ <h3 style="margin-top:28px">Ø Makros</h3>
  <div class="tb-macros">${['c','p','f'].map(m=>{ const v=avg(x=>x.s[m]), tg=avg(x=>x.t[m])||S[0].t[m]; return `<div><div class="tb-small"><b>${MN[m]}</b></div><div class="tb-bar"><i style="width:${Math.min(100,v/tg*100)}%;background:${MC[m]}"></i></div><div class="tb-small tb-mute">${fmt(v)} / ${fmt(tg)} g</div></div>`; }).join('')}</div></div>
  <div class="tb-card tb-span">${S.map(x=>{ const dd=dparse(x.k); return `<button class="tb-wday" data-goday="${x.k}"><span><b>${WD[dd.getDay()]}</b><br><span class="tb-small tb-mute">${dd.getDate()}.${dd.getMonth()+1}.</span></span><span><div class="tb-bar" style="margin:0"><i style="width:${Math.min(100,x.s.kcal/x.b*100)}%;background:${x.s.kcal>x.b*1.05?'var(--over)':'var(--a)'}"></i></div><span class="tb-small tb-mute">${x.s.n?`${x.s.n} Einträge${x.s.act?` · ${fmt(x.s.act)} kcal Sport`:''}`:'nichts eingetragen'}</span></span><span style="font-weight:700">${x.s.n?fmt(x.s.kcal):'–'}<span class="tb-small tb-mute"> / ${fmt(x.b)}</span></span></button>`; }).join('')}</div></div>`;
  el.innerHTML=`<div class="tb">${h}</div>`; bindCharts(el);
@@ -382,12 +391,12 @@ function vVerlauf(el){
  const metrics=BODY.filter(b=>b[0]!=='w'&&body.some(m=>bval(m.date,b[0])!=null));
  let h=`<div class="tb-row"><div class="tb-chips">${[[7,'7 Tage'],[30,'30 Tage'],[90,'3 Monate'],[365,'1 Jahr']].map(([v,l])=>`<button class="tb-chip" data-range="${v}" aria-pressed="${n===v}">${l}</button>`).join('')}</div><span class="tb-sp"></span><button class="tb-btn sm pri" data-body="${today()}">${ICON.scale}Messung</button></div>
  <div class="tb-grid2">
- <div class="tb-card"><h3 style="font-size:18px">Gewicht</h3>${chart({kind:'line',title:'Gewichtsverlauf',labels:lab,full,series:[{name:'Gewicht',color:'light-dark(#257de0,#338ced)',vals:ks.map(k=>bval(k,'w'))}],ref:tgW?{val:tgW,label:'Ziel '+fmt1(tgW)+' kg'}:null,unit:'kg',dec:1,empty:'Noch keine Wiegung in diesem Zeitraum. Tipp auf „Messung“.'})}</div>
- <div class="tb-card"><h3 style="font-size:18px">Kalorien</h3>${chart({kind:'bar',title:'Kalorien pro Tag',labels:lab,full,series:[{name:'Gegessen',color:'var(--a)',vals:S.map(x=>x.s.n?x.s.kcal:null)}],ref:S.map(x=>x.b),unit:'kcal',barColor:(i,v)=>v>S[i].b*1.05?'var(--over)':'var(--a)'})}</div>
- <div class="tb-card"><h3 style="font-size:18px">Makros in Gramm</h3>${chart({kind:'line',title:'Makronährstoffe pro Tag',labels:lab,full,series:['p','c','f'].map(m=>({name:MN[m],color:MC[m],vals:S.map(x=>x.s.n?x.s[m]:null)})),unit:'g',yMin0:true})}</div>
- <div class="tb-card"><h3 style="font-size:18px">Körperwerte</h3>${metrics.length?`<div class="tb-chips" style="margin-top:8px">${metrics.map(b=>`<button class="tb-chip" data-bm="${b[0]}" aria-pressed="${bm===b[0]}">${b[1]}</button>`).join('')}</div>
+ <div class="tb-card"><h3>Gewicht</h3>${chart({kind:'line',title:'Gewichtsverlauf',labels:lab,full,series:[{name:'Gewicht',color:'light-dark(#257de0,#338ced)',vals:ks.map(k=>bval(k,'w'))}],ref:tgW?{val:tgW,label:'Ziel '+fmt1(tgW)+' kg'}:null,unit:'kg',dec:1,empty:'Noch keine Wiegung in diesem Zeitraum. Tipp auf „Messung“.'})}</div>
+ <div class="tb-card"><h3>Kalorien</h3>${chart({kind:'bar',title:'Kalorien pro Tag',labels:lab,full,series:[{name:'Gegessen',color:'var(--a)',vals:S.map(x=>x.s.n?x.s.kcal:null)}],ref:S.map(x=>x.b),unit:'kcal',barColor:(i,v)=>v>S[i].b*1.05?'var(--over)':'var(--a)'})}</div>
+ <div class="tb-card"><h3>Makros in Gramm</h3>${chart({kind:'line',title:'Makronährstoffe pro Tag',labels:lab,full,series:['p','c','f'].map(m=>({name:MN[m],color:MC[m],vals:S.map(x=>x.s.n?x.s[m]:null)})),unit:'g',yMin0:true})}</div>
+ <div class="tb-card"><h3>Körperwerte</h3>${metrics.length?`<div class="tb-chips" style="margin-top:8px">${metrics.map(b=>`<button class="tb-chip" data-bm="${b[0]}" aria-pressed="${bm===b[0]}">${b[1]}</button>`).join('')}</div>
   ${chart({kind:'line',title:bmDef[1],labels:lab,full,series:[{name:bmDef[1],color:'light-dark(#f47230,#e76624)',vals:ks.map(k=>bval(k,metrics.some(x=>x[0]===bm)?bm:metrics[0][0]))}],unit:(metrics.find(x=>x[0]===bm)||metrics[0])[2],dec:1})}`:'<p class="tb-mute tb-small" style="padding:16px 0">Körperfett, Muskelmasse, Wasser, BMI usw. erscheinen hier, sobald du sie bei einer Messung einträgst.</p>'}</div>
- ${body.length?`<div class="tb-card tb-span"><h3 style="font-size:18px">Alle Messungen</h3><div class="tb-scroll"><table class="tb-table"><thead><tr><th>Datum</th>${BODY.map(b=>`<th>${b[1]}${b[2]?` (${b[2]})`:''}</th>`).join('')}<th></th></tr></thead><tbody>${body.slice().reverse().slice(0,60).map(m=>`<tr><td>${esc(dayLabel(m.date))}</td>${BODY.map(b=>{ const v=bval(m.date,b[0]); return `<td>${v==null?'–':b[3]?fmt1(v):fmt(v)}</td>`; }).join('')}<td><button class="tb-del" data-body="${m.date}" aria-label="Messung bearbeiten">${ICON.edit}</button></td></tr>`).join('')}</tbody></table></div></div>`:''}
+ ${body.length?`<div class="tb-card tb-span"><h3>Alle Messungen</h3><div class="tb-scroll"><table class="tb-table"><thead><tr><th>Datum</th>${BODY.map(b=>`<th>${b[1]}${b[2]?` (${b[2]})`:''}</th>`).join('')}<th></th></tr></thead><tbody>${body.slice().reverse().slice(0,60).map(m=>`<tr><td>${esc(dayLabel(m.date))}</td>${BODY.map(b=>{ const v=bval(m.date,b[0]); return `<td>${v==null?'–':b[3]?fmt1(v):fmt(v)}</td>`; }).join('')}<td><button class="tb-del" data-body="${m.date}" aria-label="Messung bearbeiten">${ICON.edit}</button></td></tr>`).join('')}</tbody></table></div></div>`:''}
  </div>`;
  el.innerHTML=`<div class="tb">${h}</div>`; bindCharts(el);
 }
@@ -399,37 +408,37 @@ function vZiele(el){
  let prog='';
  if(t.ok&&tgW&&w&&pl.mode!=='hold'&&Math.sign(tgW-w)===(pl.mode==='gain'?1:-1)){ const wk=Math.abs(tgW-w)/pl.rate; const dd=new Date(); dd.setDate(dd.getDate()+Math.round(wk*7)); prog=`Bei ${fmt2(pl.rate)} kg pro Woche erreichst du ${fmt1(tgW)} kg etwa am <b>${dd.getDate()}. ${MON[dd.getMonth()]} ${dd.getFullYear()}</b>.`; }
  let h=`<div class="tb-grid2">
- <div class="tb-card tb-span"><h3 style="font-size:20px">Dein Tagesziel</h3>
+ <div class="tb-card tb-span"><h3>Dein Tagesziel</h3>
   <div class="tb-stats" style="margin-top:12px">
    <div class="tb-stat"><b>${t.bmr?fmt(t.bmr):'–'}</b><span class="tb-small tb-mute">Grundumsatz (Mifflin-St Jeor)</span></div>
    <div class="tb-stat"><b>${t.tdee?fmt(t.tdee):'–'}</b><span class="tb-small tb-mute">Gesamtumsatz mit Alltag × ${esc(String(p.act||'1.55').replace('.',','))}</span></div>
    <div class="tb-stat"><b>${pl.mode==='hold'?'±0':(pl.mode==='lose'?'−':'+')+fmt(pl.rate*7700/7)}</b><span class="tb-small tb-mute">kcal für dein Ziel</span></div>
-   <div class="tb-stat" style="background:var(--a);color:var(--ai)"><b>${fmt(t.kcal)}</b><span class="tb-small">kcal am Tag</span></div>
+   <div class="tb-stat hi"><b>${fmt(t.kcal)}</b><span class="tb-small">kcal am Tag</span></div>
   </div>
   ${t.ok?'':`<p class="tb-warn" style="margin-top:12px">Für ${esc(p.name)} fehlen noch Geschlecht, Alter, Größe oder Gewicht im Profil („Wer isst“). Bis dahin rechne ich mit 2.000 kcal.</p>`}
   ${t.low?`<p class="tb-warn" style="margin-top:12px">Das Ziel liegt unter deinem Grundumsatz bzw. unter ${p.sex==='m'?'1.500':'1.200'} kcal. Lieber ein langsameres Tempo wählen.</p>`:''}
   <p class="tb-note" style="margin-top:10px">Gewicht kommt aus deiner letzten Messung${w?` (${fmt1(w)} kg)`:''}, der Rest aus dem Profil von ${esc(p.name)}. Alles grob geschätzt, kein medizinischer Rat.</p>
  </div>
- <div class="tb-card"><h3 style="font-size:18px">Ziel</h3>
+ <div class="tb-card"><h3>Ziel</h3>
   <div class="tb-chips" style="margin-top:10px">${GOALS.map(([v,l])=>`<button class="tb-chip" data-goal="${v}" aria-pressed="${pl.mode===v}">${l}</button>`).join('')}</div>
   ${pl.mode!=='hold'?`<p class="tb-small tb-mute" style="margin-top:12px">Tempo pro Woche</p><div class="tb-chips">${RATES[pl.mode].map(r=>`<button class="tb-chip" data-rate="${r}" aria-pressed="${pl.rate===r}">${fmt2(r)} kg</button>`).join('')}</div>`:''}
   <div class="tb-form" style="margin-top:12px"><label class="tb-field">Zielgewicht (kg)<input data-plan="target" type="number" inputmode="decimal" step="0.1" value="${esc(pl.target??'')}" placeholder="z. B. 75"></label>
   <label class="tb-field">Wasser pro Tag (ml)<input data-plan="water" type="number" inputmode="numeric" step="250" value="${esc(pl.water??'')}" placeholder="${fmt(t.water)}"></label></div>
   ${prog?`<p class="tb-small" style="margin-top:10px">${prog}</p>`:''}
  </div>
- <div class="tb-card"><h3 style="font-size:18px">Makro-Verteilung</h3>
+ <div class="tb-card"><h3>Makro-Verteilung</h3>
   <div class="tb-chips" style="margin-top:10px">${Object.entries(MACROS).map(([v,[l]])=>`<button class="tb-chip" data-macro="${v}" aria-pressed="${pl.macro===v}">${l}</button>`).join('')}</div>
   <div class="tb-macros">${['c','p','f'].map(m=>`<div><b style="font-size:20px">${fmt(t[m])} g</b><div class="tb-bar"><i style="width:${(MACROS[pl.macro]||MACROS.balanced)[1][m]*100}%;background:${MC[m]}"></i></div><span class="tb-small tb-mute">${MN[m]} · ${r0((MACROS[pl.macro]||MACROS.balanced)[1][m]*100)} %</span></div>`).join('')}</div>
  </div>
- <div class="tb-card"><h3 style="font-size:18px">Einstellungen</h3>
+ <div class="tb-card"><h3>Einstellungen</h3>
   <div class="tb-chips" style="margin-top:10px"><button class="tb-chip" data-tog="addAct" aria-pressed="${pl.addAct}">Sport-kcal aufs Ziel anrechnen</button><button class="tb-chip" data-tog="waterOn" aria-pressed="${pl.waterOn}">Wasser zählen</button></div>
   <p class="tb-note" style="margin-top:10px">Sport wird netto gerechnet (MET minus Ruheumsatz). Wenn dein Alltagsfaktor im Profil schon viel Sport enthält, lass das Anrechnen lieber aus.</p>
  </div>
- <div class="tb-card"><h3 style="font-size:18px">Eigene Lebensmittel</h3>
+ <div class="tb-card"><h3>Eigene Lebensmittel</h3>
   ${D.foods.length?D.foods.map(f=>`<div class="tb-item"><span style="flex:1"><b>${esc(f.name)}</b><span class="tb-small tb-mute">${f.brand?esc(f.brand)+' · ':''}${fmt(f.kcal)} kcal / 100 ${f.unit||'g'}${f.ean?' · EAN '+esc(f.ean):''}</span></span><button class="tb-del" data-food="${f.id}" aria-label="${esc(f.name)} bearbeiten">${ICON.edit}</button></div>`).join(''):'<p class="tb-small tb-mute" style="margin-top:8px">Noch keine. Gescannte Produkte merkt sich die App automatisch.</p>'}
   <button class="tb-btn sm" data-food="" style="margin-top:10px">${ICON.plus}Lebensmittel anlegen</button>
  </div>
- <div class="tb-card tb-span"><h3 style="font-size:18px">Deine Daten</h3>
+ <div class="tb-card tb-span"><h3>Deine Daten</h3>
   <p class="tb-small tb-mute" style="margin-top:6px">Alles bleibt auf diesem Gerät, keine Cloud. Sicher dir ab und zu eine Datei, z. B. in iCloud Drive, um aufs iPad umzuziehen.</p>
   <div class="tb-chips" style="margin-top:10px"><button class="tb-btn sm" data-export="1">Sichern (Datei)</button><label class="tb-btn sm">Wiederherstellen<input type="file" accept="application/json,.json" data-import="1" hidden></label></div>
   <p class="tb-note" style="margin-top:12px">Produktdaten aus <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, verfügbar unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>. Angaben ohne Gewähr. Barcode-Erkennung: ZXing (MIT).</p>
@@ -441,8 +450,8 @@ function vZiele(el){
 let modal=null, scanStop=null, lastFocus=null;
 function openModal(html){
  closeModal(true); lastFocus=document.activeElement;
- modal=document.createElement('div'); modal.className='tb-modal';
- modal.innerHTML=`<div class="tb-panel tb" role="dialog" aria-modal="true">${html}</div>`;
+ modal=document.createElement('div'); modal.className='tb-modal overlay';
+ modal.innerHTML=`<div class="tb-panel tb blatt" role="dialog" aria-modal="true">${html}</div>`;
  document.body.appendChild(modal); document.body.style.overflow='hidden';
  modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
  const f=modal.querySelector('[autofocus]'); if(f&&matchMedia('(hover:hover)').matches) f.focus();
@@ -450,7 +459,7 @@ function openModal(html){
 }
 function closeModal(silent){ stopScan(); if(modal){ modal.remove(); modal=null; document.body.style.overflow=''; if(!silent) lastFocus?.focus?.(); } }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&modal) closeModal(); });
-const mhead=(t,back)=>`<div class="tb-row">${back?`<button class="tb-ib" data-mback="${back}" aria-label="Zurück">${ICON.left}</button>`:''}<h3 style="font-size:22px;flex:1">${esc(t)}</h3><button class="tb-ib" data-mclose="1" aria-label="Schließen">${ICON.x}</button></div>`;
+const mhead=(t,back)=>`<div class="tb-row">${back?`<button class="tb-ib" data-mback="${back}" aria-label="Zurück">${ICON.left}</button>`:''}<h3 style="flex:1">${esc(t)}</h3><button class="tb-ib" data-mclose="1" aria-label="Schließen">${ICON.x}</button></div>`;
 
 /* Hinzufügen: Suche */
 let addCtx={meal:'snack',k:null};

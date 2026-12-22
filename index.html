@@ -490,6 +490,38 @@ body[data-area=tagebuch] .step{color:var(--grau)}
 .danger .btn,.btn.wipe{background:var(--rot);color:#fff;border-radius:14px;min-height:54px;font-size:17px}
 .tray{background:color-mix(in srgb,var(--hg) 88%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--linie);top:calc(58px + var(--safe-t))}
 </style>
+<style id="design-2026">
+/* Design 2026 wie Promillerechner 1.3.15: flache Abschnitte, ruhige Farben, Leiste am Rand. Nur Optik; Block löschen = altes Aussehen. */
+:root:root{--hg:#0e0f13;--karte:#0e0f13;--feld:#1c1e25;--feld2:#1c1e25;--rand:#383c47;--linie:#262932;--text:#f3f4f6;--grau:#a0a4b0;--tinte:#f3f4f6;--auf-tinte:#14151a;--leiste:rgba(14,15,19,.92);--abdunkeln:rgba(0,0,0,.62);--schatten:none;--seg-an:#383c47;--seg-on:#383c47;--segment-an:#383c47}
+@media (prefers-color-scheme:light){:root:root:not([data-theme="dark"]){--hg:#ffffff;--karte:#ffffff;--feld:#f3f4f6;--feld2:#f3f4f6;--rand:#d6d8de;--linie:#e6e7eb;--text:#14151a;--grau:#5f636e;--tinte:#14151a;--auf-tinte:#ffffff;--leiste:rgba(255,255,255,.92);--abdunkeln:rgba(16,17,22,.45);--schatten:none;--seg-an:#ffffff;--seg-on:#ffffff;--segment-an:#ffffff}}
+:root:root[data-theme="light"]{--hg:#ffffff;--karte:#ffffff;--feld:#f3f4f6;--feld2:#f3f4f6;--rand:#d6d8de;--linie:#e6e7eb;--text:#14151a;--grau:#5f636e;--tinte:#14151a;--auf-tinte:#ffffff;--leiste:rgba(255,255,255,.92);--abdunkeln:rgba(16,17,22,.45);--schatten:none;--seg-an:#ffffff;--seg-on:#ffffff;--segment-an:#ffffff}
+:root:root{--r:14px}
+h1,.hello h1,.lead h2{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.card,.pcard,.day,.empty,.danger{background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--linie)}
+.pcard,.card,.day,.danger{padding:22px 0}
+.empty{border-top:0}
+.rc,.dev,.qa,.og,.osum li{background:var(--feld);box-shadow:none;border-radius:14px}
+.rc .t,.dev .chip{background:var(--hg)}
+.stat{border-radius:14px}
+.tile{border-radius:18px;box-shadow:none;min-height:120px}
+.tile h2{font-size:34px;font-weight:700}
+.tile .deco{opacity:.35}
+.field input,.field select,.field textarea,input.in{background:var(--feld);box-shadow:none}
+.btn,.btn.sm{border-radius:14px}
+.btn:not(.primary):not(.ghost):not(.wipe){background:var(--tinte);color:var(--auf-tinte)}
+.danger .btn,.btn.wipe{background:var(--rot);color:#fff}
+.btn.ghost,.chip,.ib,.seg,.bar~#main>.wrap>.seg,.tray .seg,.onb .seg{background:var(--feld);box-shadow:none}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.tray .seg button[aria-pressed=true],.onb .seg button[aria-pressed=true]{background:var(--seg-on)}
+.og[aria-pressed=true]{background:var(--feld);box-shadow:inset 0 0 0 2px var(--c)}
+.dlg>div{background:var(--hg);border-radius:22px 22px 0 0}
+.tabbar{left:0;right:0;bottom:0;max-width:none;margin:0;gap:0;padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));justify-content:center;border:0;border-top:1px solid var(--linie);border-radius:0;box-shadow:none;background:var(--leiste)}
+.tabbar a{max-width:140px;min-height:56px;border-radius:14px;background:none;color:var(--grau);font-size:12px;font-weight:600}
+.tabbar a[aria-current=page]{background:none;color:var(--text);font-weight:700}
+body[data-area=tagebuch] .tabbar a[aria-current=page]{color:var(--text)}
+.tabbar a[aria-current=page] svg{color:var(--accent)}
+.toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+</style>
 </head>
 <body data-area="home">
 <div id="scroller">

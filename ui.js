@@ -1,25 +1,26 @@
 /* Resteverwerter v2 – Oberfläche. Startseite mit drei Bereichen, je Bereich eine Tab-Leiste. */
 const I={
- back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
- go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
- gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>',
- share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M19 8v12M16 20h5"/><path d="M7 15h5"/></svg>',
- dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="16" r="1.3" fill="currentColor"/></svg>',
- pot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M2 10h20M9 6c0-1.5 1-1.5 1-3M14 6c0-1.5 1-1.5 1-3"/></svg>',
- fridge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14M8.5 6v1.5M8.5 13v3"/></svg>',
- oven:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><rect x="7" y="10" width="10" height="6" rx="1.5"/><path d="M7 7h.01M11 7h.01"/></svg>',
- chef:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a4 4 0 0 1-.8-7.9A5 5 0 0 1 16 5a4 4 0 1 1 1 9v6H7Z"/><path d="M7 17h10"/></svg>',
- cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2"/></svg>',
- cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
- people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-5.5 6.5-5.5s5.7 1.7 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.4 4.6 4"/></svg>',
- book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
- play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7Z"/></svg>',
- timer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
- list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
- sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
- plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
- search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
- close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+ back:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+ next:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+ gear:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.7"/><circle cx="9" cy="17" r="2.7"/></svg>',
+ share:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M19 8v12M16 20h5"/><path d="M7 15h5"/></svg>',
+ dice:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="16" r="1.3" fill="currentColor"/></svg>',
+ pot:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M2 10h20M9 6c0-1.5 1-1.5 1-3M14 6c0-1.5 1-1.5 1-3"/></svg>',
+ fridge:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14M8.5 6v1.5M8.5 13v3"/></svg>',
+ oven:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><rect x="7" y="10" width="10" height="6" rx="1.5"/><path d="M7 7h.01M11 7h.01"/></svg>',
+ chef:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a4 4 0 0 1-.8-7.9A5 5 0 0 1 16 5a4 4 0 1 1 1 9v6H7Z"/><path d="M7 17h10"/></svg>',
+ cal:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2"/></svg>',
+ cart:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
+ people:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-5.5 6.5-5.5s5.7 1.7 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.4 4.6 4"/></svg>',
+ book:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
+ play:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7Z"/></svg>',
+ timer:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+ list:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+ sun:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ plus:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+ minus:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>',
+ search:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+ close:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
 const AREAS={
  kochen:{name:'Kochen',tabs:[['geraete','1 Geräte',I.oven],['reste','2 Reste',I.fridge],['rezepte','3 Rezepte',I.pot],['einkauf','4 Einkauf',I.cart],['kochmodus','Kochmodus',I.chef]]},
@@ -46,16 +47,25 @@ function go(h){ if(location.hash==='#'+h) route(); else location.hash=h; }
 function render(){
  if(!CAT.length) return;
  const A=AREAS[area];
- $('#tabbar').innerHTML=A?A.tabs.map(([id,n,ic])=>`<a href="#${area}-${id}"${id===tab?' aria-current="page"':''}>${ic}${esc(n)}${badgeFor(area,id)}</a>`).join(''):'';
+ $('#tabbar').innerHTML=A?A.tabs.map(([id,n,ic])=>`<a href="#${area}-${id}"${id===tab?' class="aktiv" aria-current="page"':''}>${ic}<span>${esc(n)}</span>${badgeFor(area,id)}</a>`).join(''):'';
+ if(area==='tagebuch'&&A.tabs.length===4) $('#tabbar').children[1].insertAdjacentHTML('afterend',`<button id="plus" aria-label="Essen eintragen">${I.plus}</button>`);
  $('#title').textContent=A?A.name:(area==='mehr'?'Einstellungen':'');
  $('#acts').innerHTML='';
- document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--hg').trim()||'#f2f2f7';
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--hg').trim()||'#ffffff';
  if(area==='home') return renderHome();
  if(area==='mehr') return renderMehr();
  const fn={rezepte:renderRezepte,reste:renderReste,geraete:renderGeraete,kochmodus:renderKochTab,woche:renderWoche,einkauf:renderEinkauf,personen:renderPersonen}[tab];
  if(area==='tagebuch'){ const m=MODULES.tagebuch; if(m){ main().innerHTML='<div class="wrap" id="tb"></div>'; try{ m.render(tab,$('#tb')); }catch(e){ console.error(e); $('#tb').innerHTML='<div class="empty"><h3>Tagebuch hat einen Fehler</h3><p class="mute">Lade die Seite neu.</p></div>'; } } else main().innerHTML='<div class="wrap lead"><h2>Tagebuch</h2><p class="mute">Kalorien, Gewicht, Aktivitäten und Barcodescanner kommen hier rein.</p></div>'; return; }
  fn&&fn();
 }
+// Plus in der Tagebuch-Leiste: drückt den vorhandenen Plus-Knopf der Mahlzeit, die gerade dran ist
+$('#tabbar').addEventListener('click',e=>{
+ if(!e.target.closest('#plus')) return;
+ const h=new Date().getHours(), meal=h<11?'fruehstueck':h<15?'mittag':'abend';
+ const press=()=>$(`#tb [data-add=${meal}]`)?.click();
+ if(tab==='heute') return press();
+ window.addEventListener('hashchange',press,{once:true}); go('tagebuch-heute');
+});
 function badgeFor(a,t){
  if(a==='kochen'&&t==='reste') return `<span class="badge">${S.have.length||''}</span>`;
  if((a==='planen'||a==='kochen')&&t==='einkauf') return `<span class="badge">${S.list.filter(x=>!x.done).length||''}</span>`;
@@ -72,7 +82,7 @@ function toast(msg,act,fn){
  clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,4500);
 }
 function dialog(html,onClick){
- const d=$('#dlg'); d.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`; d.hidden=false;
+ const d=$('#dlg'); d.innerHTML=`<div class="blatt" role="dialog" aria-modal="true">${html}</div>`; d.hidden=false;
  d.onclick=e=>{ if(e.target===d||e.target.closest('[data-close]')) return closeDlg(); onClick&&onClick(e); };
  d.querySelector('button,input,textarea')?.focus();
 }
@@ -91,18 +101,18 @@ function renderHome(){
  const cook=S.cook&&RBY[S.cook.rid];
  const open=S.list.filter(x=>!x.done).length;
  main().innerHTML=`<div class="wrap">
-  <div class="hello"><div class="row"><div><h1>${greet()}${me&&me.name!=='Ich'?', '+esc(me.name):''}</h1><p>${WDL[new Date().getDay()]}, ${new Date().getDate()}. ${new Date().toLocaleString('de-DE',{month:'long'})}</p></div><a class="ib" href="#mehr" aria-label="Einstellungen">${I.gear}</a></div></div>
+  <div class="hello"><div class="row"><div><h1>${greet()}${me&&me.name!=='Ich'?', '+esc(me.name):''}</h1><p>${WDL[new Date().getDay()]}, ${new Date().getDate()}. ${new Date().toLocaleString('de-DE',{month:'long'})}</p></div><a class="ib rund" href="#mehr" aria-label="Einstellungen">${I.gear}</a></div></div>
   <div class="tiles">
-   <a class="tile k" href="#kochen-geraete"><svg class="deco" viewBox="0 0 150 150" aria-hidden="true"><circle cx="80" cy="70" r="52" fill="rgba(255,255,255,.18)"/><circle cx="80" cy="70" r="36" fill="rgba(255,255,255,.22)"/><circle cx="86" cy="64" r="13" fill="#ffd257"/><rect x="118" y="62" width="40" height="12" rx="6" fill="rgba(255,255,255,.18)"/></svg><div><h2>Kochen</h2><p class="sub">${S.have.length?`${S.have.length} Reste · ${nowOk} Rezepte gehen sofort`:'Sag, was da ist, wir finden das Rezept'}</p></div><span class="go">${I.go}</span></a>
-   <a class="tile p" href="#planen"><svg class="deco" viewBox="0 0 150 150" aria-hidden="true">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${30+c*26}" y="${22+r*26}" width="20" height="20" rx="6" fill="rgba(255,255,255,${(r*4+c)%5===2?.55:.18})"/>`).join('')).join('')}</svg><div><h2>Planen</h2><p class="sub">${next?`${SLOTS.find(s=>s[0]===next.slot)[1]} heute: ${esc(next.recipe.name)}`:'Woche auf Knopfdruck, Mealprep, Einkauf'}</p></div><span class="go">${I.go}</span></a>
-   <a class="tile t" href="#tagebuch"><svg class="deco" viewBox="0 0 150 150" aria-hidden="true"><circle cx="82" cy="70" r="44" fill="none" stroke="rgba(16,20,10,.13)" stroke-width="16"/><path d="M82 26a44 44 0 0 1 38 66" fill="none" stroke="rgba(16,20,10,.45)" stroke-width="16" stroke-linecap="round"/></svg><div><h2>Tagebuch</h2><p class="sub">${esc(tbLine)}</p></div><span class="go">${I.go}</span></a>
+   <a class="bereich" href="#kochen-geraete"><span class="tile t-orange">${I.pot}</span><div><h2>Kochen</h2><p class="sub">${S.have.length?`${S.have.length} Reste · ${nowOk} Rezepte gehen sofort`:'Sag, was da ist, wir finden das Rezept'}</p></div><span class="go">${I.next}</span></a>
+   <a class="bereich" href="#planen"><span class="tile t-blau">${I.cal}</span><div><h2>Planen</h2><p class="sub">${next?`${SLOTS.find(s=>s[0]===next.slot)[1]} heute: ${esc(next.recipe.name)}`:'Woche auf Knopfdruck, Mealprep, Einkauf'}</p></div><span class="go">${I.next}</span></a>
+   <a class="bereich" href="#tagebuch"><span class="tile t-gruen">${I.book}</span><div><h2>Tagebuch</h2><p class="sub">${esc(tbLine)}</p></div><span class="go">${I.next}</span></a>
   </div>
   ${MODULES.tagebuch?.home?'<a class="tbhome" href="#tagebuch-heute" aria-label="Tagebuch heute"></a>':''}
   <div class="quick">
-   ${cook?`<button class="qa" data-q="cook"><i style="background:var(--k)">${I.chef}</i><span>Weiter kochen<small>${esc(cook.name)}, Schritt ${S.cook.step+1}</small></span></button>`:''}
-   <button class="qa" data-q="dice"><i style="background:var(--k)">${I.dice}</i><span>Neu würfeln<small>6 Ideen aus deinen Resten</small></span></button>
-   ${next?`<button class="qa" data-q="today"><i style="background:var(--p)">${I.cal}</i><span>Heute geplant<small>${esc(next.recipe.name)}</small></span></button>`:`<button class="qa" data-q="plan"><i style="background:var(--p)">${I.cal}</i><span>Woche planen<small>Ein Tipp, alle Mahlzeiten</small></span></button>`}
-   <a class="qa" href="#planen-einkauf"><i style="background:var(--p)">${I.cart}</i><span>Einkaufsliste<small>${open?`${open} offen`:'Alles erledigt'}</small></span></a>
+   ${cook?`<button class="qa zeile" data-q="cook"><i class="tile t-orange">${I.chef}</i><span class="t">Weiter kochen<small>${esc(cook.name)}, Schritt ${S.cook.step+1}</small></span></button>`:''}
+   <button class="qa zeile" data-q="dice"><i class="tile t-orange">${I.dice}</i><span class="t">Neu würfeln<small>6 Ideen aus deinen Resten</small></span></button>
+   ${next?`<button class="qa zeile" data-q="today"><i class="tile t-blau">${I.cal}</i><span class="t">Heute geplant<small>${esc(next.recipe.name)}</small></span></button>`:`<button class="qa zeile" data-q="plan"><i class="tile t-blau">${I.cal}</i><span class="t">Woche planen<small>Ein Tipp, alle Mahlzeiten</small></span></button>`}
+   <a class="qa zeile" href="#planen-einkauf"><i class="tile t-blau">${I.cart}</i><span class="t">Einkaufsliste<small>${open?`${open} offen`:'Alles erledigt'}</small></span></a>
   </div>
  </div>`;
  const th=main().querySelector('.tbhome'); if(th){ try{ MODULES.tagebuch.home(th); }catch(e){ th.remove(); } }
@@ -257,7 +267,7 @@ function drawDetail(el,r,o){
  const H=haveSet(), B=basicSet();
  const rows=r.ingredients.map((it,ix)=>{
   const ids=slotAllowed(it), mine=ids.filter(i=>H.has(i));
-  if(slotIds(it).length&&!ids.length) return `<li><span class="dot o"></span><span style="text-decoration:line-through;color:var(--mute)">${esc(slotLabel(it))}<small style="text-decoration:none">lässt du weg (Profil)</small></span><span></span></li>`;
+  if(slotIds(it).length&&!ids.length) return `<li><span class="dot o"></span><span style="text-decoration:line-through;color:var(--grau)">${esc(slotLabel(it))}<small style="text-decoration:none">lässt du weg (Profil)</small></span><span></span></li>`;
   const it2=(it.alt&&ids.length<it.alt.length)?{...it,alt:ids}:it;
   const st=mine.length?'h':ids.some(i=>B.has(i))?'b':it.opt?'o':'m';
   let sub='';
@@ -278,7 +288,7 @@ function drawDetail(el,r,o){
    <div class="dact" style="margin-top:0"><button class="btn primary big" data-d="cook">${I.play}Kochmodus</button><button class="btn ghost" data-d="plan">${I.cal}Einplanen</button><button class="btn ghost" data-d="share">${I.share}Aufs iPad</button></div>
    ${eaters().length?`<div class="fit c${J.cls}" style="margin-top:14px"><b>${['Passt für alle','Passt fast','Kann man drüber diskutieren'][J.cls]}</b><span>${esc(J.why.length?J.why.join(' · '):names(eaters()))}</span></div>`:''}
    <div class="dtabs">${all.map(x=>`<button class="chip" data-mk="${esc(mkey(x))}" aria-pressed="${x===m}"${other.includes(x)?' style="opacity:.6"':''}>${esc(DEV[x.device]?.name||x.device)}${x.sub?.length?' · '+esc(x.sub.map(s=>subName(x.device,s)).join(' / ')):''}</button>`).join('')}</div>
-   <div class="setting"><span>${esc(m.setting||'')}</span>${m.also?.length?`<span class="small mute">zusätzlich: ${esc(m.also.map(d=>DEV[d]?.name||d).join(', '))}</span>`:''}<span class="serv"><button data-d="minus" aria-label="Weniger Portionen">−</button><span>${n} ${n===1?'Portion':'Portionen'}</span><button data-d="plus" aria-label="Mehr Portionen">+</button></span></div>
+   <div class="setting"><span>${esc(m.setting||'')}</span>${m.also?.length?`<span class="small mute">zusätzlich: ${esc(m.also.map(d=>DEV[d]?.name||d).join(', '))}</span>`:''}<span class="serv"><button data-d="minus" aria-label="Weniger Portionen">${I.minus}</button><span>${n} ${n===1?'Portion':'Portionen'}</span><button data-d="plus" aria-label="Mehr Portionen">${I.plus}</button></span></div>
    <h3>Zutaten</h3><ul class="ings">${rows}</ul>
    <div class="dact">${a.miss.length?`<button class="btn" data-d="list">${I.cart}${a.miss.length} fehlende auf die Liste</button>`:'<span class="tag ok" style="font-size:14px;padding:9px 13px">Alles da, los geht\'s</span>'}</div>
    ${nu?.kcal?`<h3>Pro Portion</h3><div class="stats"><div class="stat hi"><b>${Math.round(nu.kcal)}</b><span>kcal</span></div>${[['protein','Eiweiß'],['carbs','Kohlenhydrate'],['fat','Fett']].filter(([q])=>nu[q]!=null).map(([q,l])=>`<div class="stat"><b>${Math.round(nu[q])} g</b><span>${l}</span></div>`).join('')}</div>`:''}
@@ -376,7 +386,7 @@ function drawCook(){
    <span class="wl" id="wl"></span>
    ${cookIng?`<div class="ingdrawer"><h4 style="margin-bottom:6px">Zutaten für ${c.serv} ${c.serv===1?'Portion':'Portionen'}</h4>${ings}</div>`:''}
   </div>
-  <div class="side"><h4>Zutaten · ${c.serv} ${c.serv===1?'Portion':'Portionen'}</h4>${ings}${r.tip?`<p class="small" style="margin-top:14px;color:#a19d95"><b style="color:#f6f3ec">Tipp:</b> ${esc(r.tip)}</p>`:''}</div>
+  <div class="side"><h4>Zutaten · ${c.serv} ${c.serv===1?'Portion':'Portionen'}</h4>${ings}${r.tip?`<p class="small" style="margin-top:14px"><b>Tipp:</b> ${esc(r.tip)}</p>`:''}</div>
   <div class="nav"><button data-c="prev"${c.step?'':' disabled'}>Zurück</button><button class="next" data-c="next">${c.step<steps.length-1?'Weiter':'Fertig, guten Appetit'}</button></div>`;
  updWake(); save();
 }
@@ -409,9 +419,9 @@ function renderKochTab(){
  const c=S.cook&&RBY[S.cook.rid], pm=plannedMeals(today()), rec=(S.recent||[]).map(id=>RBY[id]).filter(Boolean).slice(0,8);
  main().innerHTML=`<div class="wrap"><div class="lead"><h2>Kochmodus</h2><p class="mute">Große Schritte, Timer, das Display bleibt an. Ideal fürs iPad neben dem Herd.</p></div>
   ${c?`<div class="card sec" style="display:grid;gap:12px"><div><span class="small mute">Gerade dabei</span><h3>${esc(c.name)}</h3><p class="small mute">Schritt ${S.cook.step+1}</p></div><button class="btn primary big" data-k="go">${I.play}Weiter kochen</button></div>`:''}
-  ${pm.length?`<div class="sec"><h3>Heute geplant</h3>${pm.map(x=>`<button class="list-row" style="width:100%;text-align:left" data-k="r" data-id="${x.rid}" data-serv="${x.servings}"><span style="flex:1"><b>${esc(x.recipe.name)}</b><br><span class="small mute">${SLOTS.find(s=>s[0]===x.slot)[1]} · ${x.servings} ${x.servings===1?'Portion':'Portionen'}</span></span>${I.play.replace('<svg','<svg width="22" height="22" style="color:var(--accent)"')}</button>`).join('')}</div>`:''}
-  ${rec.length?`<div class="sec"><h3>Zuletzt angeschaut</h3>${rec.map(r=>`<button class="list-row" style="width:100%;text-align:left" data-k="r" data-id="${r.id}"><span style="flex:1"><b>${esc(r.name)}</b><br><span class="small mute">${Math.min(...r.methods.map(m=>m.time||999))} Min · ${EFFORT[r.effort]||''}</span></span>${I.play.replace('<svg','<svg width="22" height="22" style="color:var(--accent)"')}</button>`).join('')}</div>`:''}
-  <div class="sec card"><h3>Vom iPhone übernehmen</h3><p class="small mute" style="margin:6px 0 12px">Auf dem iPhone im Rezept „Aufs iPad“ tippen, Code kopieren und hier einfügen.</p><div class="row" style="flex-wrap:nowrap"><input class="in" id="impCode" placeholder="Code einfügen" autocomplete="off" style="background:var(--bg)"><button class="btn" data-k="imp">Öffnen</button></div></div>
+  ${pm.length?`<div class="sec"><h3>Heute geplant</h3>${pm.map(x=>`<button class="list-row" style="width:100%;text-align:left" data-k="r" data-id="${x.rid}" data-serv="${x.servings}"><span style="flex:1"><b>${esc(x.recipe.name)}</b><br><span class="small mute">${SLOTS.find(s=>s[0]===x.slot)[1]} · ${x.servings} ${x.servings===1?'Portion':'Portionen'}</span></span>${I.play.replace('<svg','<svg width="22" height="22"')}</button>`).join('')}</div>`:''}
+  ${rec.length?`<div class="sec"><h3>Zuletzt angeschaut</h3>${rec.map(r=>`<button class="list-row" style="width:100%;text-align:left" data-k="r" data-id="${r.id}"><span style="flex:1"><b>${esc(r.name)}</b><br><span class="small mute">${Math.min(...r.methods.map(m=>m.time||999))} Min · ${EFFORT[r.effort]||''}</span></span>${I.play.replace('<svg','<svg width="22" height="22"')}</button>`).join('')}</div>`:''}
+  <div class="sec card"><h3>Vom iPhone übernehmen</h3><p class="small mute" style="margin:6px 0 12px">Auf dem iPhone im Rezept „Aufs iPad“ tippen, Code kopieren und hier einfügen.</p><div class="row" style="flex-wrap:nowrap"><input class="in" id="impCode" placeholder="Code einfügen" autocomplete="off"><button class="btn" data-k="imp">Öffnen</button></div></div>
   ${!c&&!pm.length&&!rec.length?`<div class="dice"><a class="btn primary big" href="#kochen-rezepte">Rezept aussuchen</a></div>`:''}
  </div>`;
  main().onclick=e=>{ const b=e.target.closest('[data-k]'); if(!b) return;
@@ -524,13 +534,13 @@ function renderPersonen(){
  h+=S.profiles.map(p=>{
   const open=S.edit===p.id, pr=Object.entries(p.prefs).filter(([,l])=>l), k=kcalNeed(p);
   const sum=[PDIET.find(x=>x[0]===p.diet)[1],p.allergens.length?`${p.allergens.length}× verträgt nicht`:'',pr.length?`${pr.length} Vorlieben`:'','Schärfe '+SPICE.find(x=>x[0]===(p.spice??2))[1].toLowerCase(),k?`${k.day.toLocaleString('de-DE')} kcal`:''].filter(Boolean).join(' · ');
-  if(!open) return `<div class="pcard"><div class="phd"><i class="pdot" style="background:${pcol(p)}">${esc(p.name.slice(0,1).toUpperCase())}</i><span><h3>${esc(p.name)}${p.id===S.me?' <span class="tag">Ich</span>':''}</h3><span class="small mute">${esc(sum)}</span></span><button class="btn ghost sm" data-ed="${p.id}" style="background:var(--bg)">Bearbeiten</button></div></div>`;
-  return `<div class="pcard wide" data-pid="${p.id}"><div class="phd"><i class="pdot" style="background:${pcol(p)}">${esc(p.name.slice(0,1).toUpperCase())}</i><label class="field" style="flex:1">Name<input data-pf="name" value="${esc(p.name)}" maxlength="24" autocomplete="off" style="background:var(--bg)"></label><button class="btn sm" data-ed="">Fertig</button></div>
+  if(!open) return `<div class="pcard"><div class="phd"><i class="pdot" style="background:${pcol(p)}">${esc(p.name.slice(0,1).toUpperCase())}</i><span><h3>${esc(p.name)}${p.id===S.me?' <span class="tag">Ich</span>':''}</h3><span class="small mute">${esc(sum)}</span></span><button class="btn ghost sm" data-ed="${p.id}">Bearbeiten</button></div></div>`;
+  return `<div class="pcard wide" data-pid="${p.id}"><div class="phd"><i class="pdot" style="background:${pcol(p)}">${esc(p.name.slice(0,1).toUpperCase())}</i><label class="field" style="flex:1">Name<input data-pf="name" value="${esc(p.name)}" maxlength="24" autocomplete="off"></label><button class="btn sm" data-ed="">Fertig</button></div>
    <h4>Ernährung</h4><div class="chips">${PDIET.map(([v,n])=>`<button class="chip" data-pd="${v}" aria-pressed="${p.diet===v}">${n}</button>`).join('')}</div>
    <h4>Unverträglichkeiten</h4><div class="chips">${ALLERG.map(([v,n])=>`<button class="chip" data-pa="${v}" aria-pressed="${p.allergens.includes(v)}">${n}</button>`).join('')}</div>
    <h4>Schärfe</h4><div class="seg">${SPICE.map(([v,n])=>`<button data-psp="${v}" aria-pressed="${(p.spice??2)===v}">${n}</button>`).join('')}</div>
    <h4>Vorlieben</h4><div class="prefs">${pr.length?pr.sort((a,b)=>a[1]-b[1]).map(([id,l])=>`<div class="pref"><span>${esc(ingName(id))}</span><span class="seg lv">${LEVELS.map(([v,n])=>`<button data-plv="${esc(id)}|${v}" aria-pressed="${l===v}" class="l${v}">${n}</button>`).join('')}</span></div>`).join(''):'<p class="small mute">Noch keine. Such eine Zutat und sag, wie sehr.</p>'}</div>
-   <input class="in" id="pq" type="search" placeholder="Zutat, z. B. Knoblauch" autocomplete="off" style="margin-top:10px;background:var(--bg)"><div class="chips" id="phits" style="margin-top:8px"></div>
+   <input class="in" id="pq" type="search" placeholder="Zutat, z. B. Knoblauch" autocomplete="off" style="margin-top:10px"><div class="chips" id="phits" style="margin-top:8px"></div>
    <h4>Kalorienbedarf (optional)</h4><div class="form">
     <label class="field">Geschlecht<select data-pf="sex"><option value="">–</option>${[['w','weiblich'],['m','männlich'],['d','divers']].map(([v,n])=>`<option value="${v}"${p.sex===v?' selected':''}>${n}</option>`).join('')}</select></label>
     <label class="field">Alter<input data-pf="age" type="number" inputmode="numeric" placeholder="Jahre" value="${esc(p.age)}"></label>
@@ -539,7 +549,7 @@ function renderPersonen(){
     <label class="field">Bewegung<select data-pf="act">${[['1.2','Kaum, Büro'],['1.375','Leicht, 1–2× Sport'],['1.55','Aktiv, 3–4× Sport'],['1.725','Sehr aktiv, 5–6×'],['1.9','Extrem']].map(([v,n])=>`<option value="${v}"${p.act===v?' selected':''}>${n}</option>`).join('')}</select></label>
     <label class="field">Ziel<select data-pf="goal">${[['-400','Abnehmen'],['0','Halten'],['300','Aufbauen']].map(([v,n])=>`<option value="${v}"${p.goal===v?' selected':''}>${n}</option>`).join('')}</select></label></div>
    <div class="stats" id="pk" style="margin-top:12px">${kcalHtml(p)}</div>
-   <div class="row" style="margin-top:16px">${p.id!==S.me?`<button class="btn ghost sm" data-me="${p.id}" style="background:var(--bg)">Das bin ich</button>`:''}${S.profiles.length>1?`<button class="btn ghost sm" data-delp="${p.id}" style="background:var(--bg)">Löschen</button>`:''}</div></div>`;
+   <div class="row" style="margin-top:16px">${p.id!==S.me?`<button class="btn ghost sm" data-me="${p.id}">Das bin ich</button>`:''}${S.profiles.length>1?`<button class="btn ghost sm" data-delp="${p.id}">Löschen</button>`:''}</div></div>`;
  }).join('');
  main().innerHTML=h+'</div></div>';
  main().onclick=e=>{
@@ -571,7 +581,7 @@ function renderMehr(){
  main().innerHTML=`<div class="wrap"><div class="lead"><h2>Einstellungen</h2></div>
   <div class="pgrid">
    <div class="pcard"><h3>Das bin ich</h3><p class="small mute" style="margin:6px 0 10px">Für Begrüßung und Tagebuch auf diesem Gerät.</p><div class="chips">${S.profiles.map(p=>`<button class="chip" data-me="${p.id}" aria-pressed="${S.me===p.id}">${esc(p.name)}</button>`).join('')}</div><p class="small" style="margin-top:10px"><a href="#planen-personen">Profile bearbeiten</a></p></div>
-   <div class="pcard"><h3>Einrichtung</h3><p class="small mute" style="margin:6px 0 12px">Vorhaben, Ernährung, Mitesser und Geräte nochmal Schritt für Schritt durchgehen.</p><button class="btn ghost" data-x="onb" style="background:var(--bg)">Neu einrichten</button></div>
+   <div class="pcard"><h3>Einrichtung</h3><p class="small mute" style="margin:6px 0 12px">Vorhaben, Ernährung, Mitesser und Geräte nochmal Schritt für Schritt durchgehen.</p><button class="btn ghost" data-x="onb">Neu einrichten</button></div>
    <div class="pcard"><h3>Auf ein anderes Gerät</h3><p class="small mute" style="margin:6px 0 12px">Ohne Cloud: Code erzeugen, auf dem anderen Gerät einfügen. Überträgt Profile, Reste, Pläne und Einkaufsliste.</p><button class="btn" data-x="exp">${I.share}Alles übertragen</button></div>
    <div class="pcard"><h3>Code einfügen</h3><p class="small mute" style="margin:6px 0 12px">Rezept, Woche oder alles von einem anderen Gerät übernehmen.</p><label class="field"><textarea id="impTxt" placeholder="RV1.…"></textarea></label><div class="row" style="margin-top:10px"><button class="btn primary" data-x="imp">Übernehmen</button></div></div>
   </div>
@@ -625,7 +635,7 @@ function wipeAll(){
 }
 
 /* ---------- Erster Start: Einrichtung ---------- */
-const GOALS=[['reste','Reste verwerten','Was weg muss, wird Essen','k'],['lecker','Einfach lecker kochen','Kalorien egal, Hauptsache gut','k'],['neu','Neues ausprobieren','Weltküche und Sterneküche','k'],['planen','Woche planen','Plan und Einkaufsliste','p'],['mealprep','Mealprep','Einmal vorkochen, Tage essen','p'],['abnehmen','Abnehmen','Kalorien im Blick, Tagebuch','t'],['fit','Fit & Muskelaufbau','Mehr Eiweiß, Sport im Blick','t']];
+const GOALS=[['reste','Reste verwerten','Was weg muss, wird Essen'],['lecker','Einfach lecker kochen','Kalorien egal, Hauptsache gut'],['neu','Neues ausprobieren','Weltküche und Sterneküche'],['planen','Woche planen','Plan und Einkaufsliste'],['mealprep','Mealprep','Einmal vorkochen, Tage essen'],['abnehmen','Abnehmen','Kalorien im Blick, Tagebuch'],['fit','Fit & Muskelaufbau','Mehr Eiweiß, Sport im Blick']];
 let OB=null;
 function obSteps(){ const g=S.goals||[]; return ['ziel','name','diet','mit','dev',...(g.includes('abnehmen')||g.includes('fit')?['kcal']:[]),'fertig']; }
 function openOnboarding(){ OB={i:0}; if(!S.goals) S.goals=[]; if(S.sample&&S.onb) S.dev={}; let el=$('#onb'); if(!el){ el=document.createElement('div'); el.id='onb'; el.className='onb'; document.body.appendChild(el); } el.hidden=false; document.body.classList.add('noscroll'); renderOnb(); }
@@ -635,10 +645,10 @@ function renderOnb(){
  const others=S.profiles.filter(p=>p.id!==me.id);
  const chip=(attr,val,on,txt)=>`<button class="chip" data-${attr}="${esc(val)}" aria-pressed="${on}">${txt}</button>`;
  let body='', can=true;
- if(k==='ziel'){ body=`<h1>Was hast du vor?</h1><p class="mute">Such dir aus, was passt. Mehreres geht.</p><div class="ogoals">${GOALS.map(([id,n,sub,c])=>`<button class="og" data-goal="${id}" aria-pressed="${g.includes(id)}" style="--c:var(--${c})"><i></i><span><b>${n}</b><small>${sub}</small></span></button>`).join('')}</div>`; can=g.length>0; }
+ if(k==='ziel'){ body=`<h1>Was hast du vor?</h1><p class="mute">Such dir aus, was passt. Mehreres geht.</p><div class="ogoals">${GOALS.map(([id,n,sub])=>`<button class="og" data-goal="${id}" aria-pressed="${g.includes(id)}"><i></i><span><b>${n}</b><small>${sub}</small></span></button>`).join('')}</div>`; can=g.length>0; }
  if(k==='name') body=`<h1>Wie heißt du?</h1><p class="mute">Damit wir dich begrüßen können. Bleibt auf diesem Gerät.</p><input class="in big" id="obName" maxlength="24" autocomplete="given-name" placeholder="Dein Vorname" value="${me.name==='Ich'?'':esc(me.name)}">`;
  if(k==='diet') body=`<h1>Wie isst du?</h1><div class="chips">${PDIET.map(([v,n])=>chip('od',v,me.diet===v,n)).join('')}</div><h4>Verträgst du was nicht?</h4><div class="chips">${ALLERG.map(([v,n])=>chip('oa',v,me.allergens.includes(v),n)).join('')}</div><h4>Wie scharf?</h4><div class="seg">${SPICE.map(([v,n])=>`<button data-osp="${v}" aria-pressed="${(me.spice??2)===v}">${n}</button>`).join('')}</div>`;
- if(k==='mit') body=`<h1>Wer isst mit?</h1><p class="mute">Jede Person bekommt ein eigenes Profil. Vorlieben kannst du später unter Planen › Personen feinjustieren.</p><div class="chips">${chip('x','',true,esc(S.profiles.length&&me.name!=='Ich'?me.name:'Ich'))}${others.map(p=>`<button class="chip" data-orm="${p.id}" aria-pressed="true">${esc(p.name)} <span aria-hidden="true">×</span></button>`).join('')}</div><div class="row" style="margin-top:14px;flex-wrap:nowrap"><input class="in" id="obMit" maxlength="24" placeholder="Name, z. B. Anna" autocomplete="off"><button class="btn" data-oadd="1">${I.plus}</button></div><p class="small mute" style="margin-top:10px">${others.length?'':'Nur du? Dann einfach weiter.'}</p>`;
+ if(k==='mit') body=`<h1>Wer isst mit?</h1><p class="mute">Jede Person bekommt ein eigenes Profil. Vorlieben kannst du später unter Planen › Personen feinjustieren.</p><div class="chips">${chip('x','',true,esc(S.profiles.length&&me.name!=='Ich'?me.name:'Ich'))}${others.map(p=>`<button class="chip" data-orm="${p.id}" aria-pressed="true">${esc(p.name)} ${ICO.x}</button>`).join('')}</div><div class="row" style="margin-top:14px;flex-wrap:nowrap"><input class="in" id="obMit" maxlength="24" placeholder="Name, z. B. Anna" autocomplete="off"><button class="btn" data-oadd="1">${I.plus}</button></div><p class="small mute" style="margin-top:10px">${others.length?'':'Nur du? Dann einfach weiter.'}</p>`;
  if(k==='dev') body=`<h1>Womit kochst du?</h1><p class="mute">Nichts gewählt heißt: alles. Feiner geht's später unter Kochen › Geräte.</p><div class="chips">${DEVICES.map(d=>chip('odv',d.id,!!S.dev[d.id],d.name)).join('')}</div>`;
  if(k==='kcal') body=`<h1>Dein Kalorienbedarf</h1><p class="mute">Optional. Damit passen Rezeptmengen, Wochenplan und Tagebuch zu dir.</p><div class="form">
    <label class="field">Geschlecht<select data-of="sex"><option value="">–</option>${[['w','weiblich'],['m','männlich'],['d','divers']].map(([v,n])=>`<option value="${v}"${me.sex===v?' selected':''}>${n}</option>`).join('')}</select></label>
@@ -650,7 +660,7 @@ function renderOnb(){
  if(k==='fertig'){ const tgt=g.includes('abnehmen')||g.includes('fit')?['tagebuch','Zum Tagebuch']:g.includes('planen')||g.includes('mealprep')?['planen-woche','Woche planen']:['kochen-reste','Reste eintragen'];
   body=`<h1>Passt${me.name!=='Ich'?', '+esc(me.name):''}!</h1><p class="mute">Alles gespeichert. Ändern kannst du es jederzeit unter Planen › Personen oder in den Einstellungen.</p><ul class="osum"><li><b>Vorhaben</b>${esc(g.map(id=>GOALS.find(x=>x[0]===id)[1]).join(', '))}</li><li><b>Ernährung</b>${esc(PDIET.find(x=>x[0]===me.diet)[1])}${me.allergens.length?`, verträgt nicht: ${esc(me.allergens.map(a=>ALLERG.find(x=>x[0]===a)[1]).join(', '))}`:''}</li><li><b>Es essen mit</b>${esc(S.profiles.map(p=>p.name).join(', '))}</li><li><b>Geräte</b>${esc(Object.keys(S.dev).map(d=>DEV[d]?.name).filter(Boolean).join(', ')||'Alle')}</li>${kcalNeed(me)?`<li><b>Bedarf</b>${kcalNeed(me).day.toLocaleString('de-DE')} kcal am Tag</li>`:''}</ul><div class="ofoot"><button class="btn primary big" data-ogo="${tgt[0]}">${tgt[1]}</button><button class="btn ghost" data-ogo="start">Zur Startseite</button></div>`; }
  const last=k==='fertig';
- el.innerHTML=`<div class="obox" role="dialog" aria-modal="true" aria-label="Einrichtung"><div class="otop">${OB.i?`<button class="ib" data-oback="1" aria-label="Zurück">‹</button>`:'<span></span>'}<div class="odots">${st.map((_,j)=>`<i${j<=OB.i?' class="on"':''}></i>`).join('')}</div>${last?'<span></span>':'<button class="btn ghost sm" data-oskip="1">Später</button>'}</div><div class="obody">${body}</div>${last?'':`<div class="ofoot"><button class="btn primary big" data-onext="1"${can?'':' disabled'}>${OB.i?'Weiter':'Los geht\'s'}</button></div>`}</div>`;
+ el.innerHTML=`<div class="obox" role="dialog" aria-modal="true" aria-label="Einrichtung"><div class="otop">${OB.i?`<button class="ib" data-oback="1" aria-label="Zurück">${I.back}</button>`:'<span></span>'}<div class="odots">${st.map((_,j)=>`<i${j<=OB.i?' class="on"':''}></i>`).join('')}</div>${last?'<span></span>':'<button class="btn ghost sm" data-oskip="1">Später</button>'}</div><div class="obody">${body}</div>${last?'':`<div class="ofoot"><button class="btn primary big" data-onext="1"${can?'':' disabled'}>${OB.i?'Weiter':'Los geht\'s'}</button></div>`}</div>`;
  el.onclick=e=>{
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
   if(d.goal){ const i=g.indexOf(d.goal); i<0?g.push(d.goal):g.splice(i,1); if(d.goal==='abnehmen'&&i<0) me.goal='-400'; if(d.goal==='fit'&&i<0&&!g.includes('abnehmen')) me.goal='300'; }
